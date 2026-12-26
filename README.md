@@ -2,12 +2,7 @@
 
 [whuseislab.com](https://whuseislab.com/) · 武汉大学地球与空间科学技术学院 · 李江涛课题组
 
-网站使用 Astro 和 Tailwind CSS 构建。欢迎在读和毕业的同学一起维护网站。
-
-- **偶尔修改**的同学可以直接提交修改申请（Pull Request，简称 PR），由维护者确认后合并。改简介、换头像、补资料都不需要提前申请权限。
-- **长期维护**的同学可以把 GitHub 用户名私发给仓库管理员。接受邀请成为协作者后，自己的 PR 通过自动检查就可以自行合并。
-
-可以在 GitHub 网页上编辑，也可以请 AI 帮忙。具体步骤见[协作指南](CONTRIBUTING.md)。
+网站使用 Astro 和 Tailwind CSS 构建。组员可以在 GitHub 上直接编辑，也可以请 AI 帮忙。提交前请看[协作指南](CONTRIBUTING.md)。
 
 ## 内容位置
 
