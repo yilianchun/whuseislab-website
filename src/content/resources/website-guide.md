@@ -29,3 +29,5 @@ Li Lab of Seismology 网站集中展示课题组成员、研究方向、论文�
 ## 参与网站建设
 
 网站源码托管在 [GitHub](https://github.com/yilianchun/whuseislab-website)。欢迎补充资料、分享科研代码或改进网页。提交修改前请阅读[协作指南](https://github.com/yilianchun/whuseislab-website/blob/main/CONTRIBUTING.md)。发现错误或有改进建议，也可以[提交反馈](https://github.com/yilianchun/whuseislab-website/issues)。
+
+[示例脚本](/resources/member-pr-demo.sbatch)
