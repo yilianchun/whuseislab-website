@@ -9,6 +9,7 @@
 | 更新论文 | 参考[已有论文](src/content/publications)，附上 DOI 或出版社链接。`year` 填引用年份，`sortDate` 填首次在线日期，只核实到月份时写 `YYYY-MM`。 |
 | 发布新闻或活动 | 在[活动目录](src/content/gallery)填写日期、英文标题和同名 `caption`，照片放在[相册目录](src/assets/gallery)。 |
 | 更新成员资料 | 编辑[成员文件](src/content/people)，简介写在第二条 `---` 下方。保留文件名和英文署名，避免影响个人页链接和论文匹配。 |
+| 更换头像 | 将用于公开展示的小图上传到[头像目录](src/assets/people)，在成员文件的两条 `---` 之间添加或更新 `headshot`。路径写法参考[艾寒冰的成员文件](src/content/people/hanbing-ai.md)。 |
 | 分享教程或工具 | 在[学习资源](src/content/resources)中补充说明和链接。 |
 | 改进网站功能 | 页面在 [src/pages](src/pages)，通用组件在 [src/components](src/components)，样式在 [src/styles](src/styles)。 |
 
@@ -34,10 +35,23 @@ section: software
 
 `software` 归入软件与工具，`notes` 归入论文与会议笔记。不用填 `order`，网站会自动在对应栏目列出新文章。也可以在栏目正文中用 `[我的工具](/resources/my-tool/)` 指定链接位置。
 
-## 提交修改
+## 怎么提交
 
-1. 点击 **Fork** 创建个人副本。已有副本先同步原仓库的 `main`，再新建分支。
-2. 在 GitHub 上编辑文件或用 **Add file → Upload files** 上传文件。也可以请 AI 在个人副本里修改，提交前检查改动和预览。
-3. 从个人分支向原仓库的 `main` 发起 **Pull Request**（PR），写明改了什么、如何验证。网页改动可以附截图，脚本可以附运行结果。维护者审核合并后，官网会自动更新。
+可以在 GitHub 上直接编辑，或用 **Add file → Upload files** 上传文件，也可以请 AI 帮忙。网页改动可以附截图，脚本可以附运行结果。
 
-仓库公开可见。提交前请确认有权分享这些内容，去掉照片定位信息、密钥和私人路径。原图、内部组会资料和未公开数据不要上传或发给 AI。
+仓库公开，内容在合并前就能被看到。请确认照片和资料可以公开，去掉照片定位信息、密钥和私人路径。原图、内部组会资料和未公开数据不要上传或发给 AI。
+
+### 偶尔修改，无需邀请
+
+1. 登录 GitHub，点仓库右上角的 **Fork** 创建个人副本。已有副本先用 **Sync fork** 同步。
+2. 在副本的 `main` 分支打开文件，点铅笔编辑，用 **Commit changes** 保存。要改多个文件时，在同一分支改完再一起提 PR。
+3. 在副本首页点 **Contribute → Open pull request**，确认目标是原仓库 `yilianchun/whuseislab-website` 的 `main` 分支。简单写明改了什么，点 **Create pull request** 提交修改申请（PR）。
+
+如果检查显示等待批准，交给维护者处理即可。维护者合并后，官网会自动更新。
+
+### 长期维护
+
+把 GitHub 用户名私发给仓库管理员，接受邀请后就可以直接在本仓库协作，无需 Fork。
+
+1. 从最新的 `main` 新建分支，修改后向 `main` 提交 PR。
+2. 等 **Verify website** 通过，在 **Files changed** 里核对改动，确认无误就可以自行合并。合并后打开官网看一下效果。
