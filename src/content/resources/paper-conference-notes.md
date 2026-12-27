@@ -28,7 +28,7 @@
 
 ### 青藏高原
 
-- [Crustal flow in Tibet: geophysical evidence for the physical state of Tibetan lithosphere, and inferred patterns of active flow](/resources/notes-crustal-flow-tibet/)
+- [青藏高原地壳流与岩石圈物理状态](/resources/notes-crustal-flow-tibet/)
 - [青藏高原深部地球物理探测 70 年](/resources/notes-deep-exploration-tibet/)
 
 ### 地震机制研究
@@ -36,7 +36,7 @@
 - [多种震级及其巧妙之处](/resources/notes-earthquake-magnitudes/)
 - [结构控制的凹凸体对大地震孕育的重要作用（1）](/resources/notes-asperities-1/)
 - [结构控制的凹凸体对大地震孕育的重要作用（2）](/resources/notes-asperities-2/)
-- [Love-wave normal modes discriminate between upper-mantle and crustal earthquakes: Simulation and demonstration in Tibet](/resources/notes-love-wave-earthquakes/)
+- [利用 Love 波简正模式区分上地幔与地壳地震](/resources/notes-love-wave-earthquakes/)
 
 ### 构造解释与地球动力学
 
@@ -47,5 +47,5 @@
 
 - [多观测、多建模合作的重要性：对 2023 年土耳其双震的应用和见解](/resources/conference-turkiye-multimodel/)
 - [地震学衰减成像的理论与应用](/resources/conference-attenuation-imaging/)
-- [The history and dynamics of India-Asia collision](/resources/conference-india-asia-collision/)
-- [Similarities and differences in the Turkish earthquake sequences in 1999 and 2023](/resources/conference-turkiye-earthquakes/)
+- [印度与亚洲碰撞的历史和动力学](/resources/conference-india-asia-collision/)
+- [1999 年与 2023 年土耳其地震序列的异同](/resources/conference-turkiye-earthquakes/)

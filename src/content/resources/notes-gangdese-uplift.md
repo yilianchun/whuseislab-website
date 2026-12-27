@@ -26,7 +26,7 @@
 
 ---
 
-## 1.Introduction
+## 1. 引言
 
 - <strong class="note-label">要点：</strong>
 
@@ -42,7 +42,7 @@
 
     ![image.png](https://files.whuseislab.com/resources/ehvKZU9mSd4cYNvygrRYaq/12v7LW1torVQLRdd47FSDq.png?v=48a6b88f77ad)
 
-## 2.Gangdese Arc and Samples
+## 2. 冈底斯弧与研究样品
 
 - <strong class="note-label">总结：</strong>
 
@@ -56,7 +56,7 @@
 
     （介绍了一些岩石的特性）
 
-## 3.Methods and Results
+## 3. 方法与结果
 
 - <strong class="note-label">要点：</strong>
 
@@ -90,7 +90,7 @@
 
     ![image.png](https://files.whuseislab.com/resources/ehvKZU9mSd4cYNvygrRYaq/3HeqsyfLZZyfodkN7XqFsg.png?v=2f84f140b68c)
 
-## 4.Discussion
+## 4. 讨论
 
 - <strong class="note-label">总结：</strong>
 
@@ -156,7 +156,7 @@
 
     ![image.png](https://files.whuseislab.com/resources/ehvKZU9mSd4cYNvygrRYaq/daEAyxs3kRFTCww8cvuJrs.png?v=cf36181ebd8d)
 
-## 5. Broader Implications
+## 5. 更广泛的意义
 
 - <strong class="note-label">总结：</strong>
 

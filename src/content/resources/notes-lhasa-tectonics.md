@@ -46,7 +46,7 @@
 
 ---
 
-## 2. Geological Setting of Lhasa Terrane
+## 2. 拉萨地体的地质背景
 
 - <strong class="note-label">要点：</strong>
 
@@ -62,7 +62,7 @@
 
     1. 根据前人榴辉岩带的结果：建议拉萨分为南拉萨/北拉萨两个terranes。不过分界线还略有争议。
 
-## 3. Metamorphism and metamorphic belt of the Lhasa terrane
+## 3. 拉萨地体的变质作用与变质带
 
 - <strong class="note-label">总结：</strong>
 
@@ -72,7 +72,7 @@
 
     ![image.png](https://files.whuseislab.com/resources/69Xaxgiy6B8JzY49XJt7gs/kiMobGjpkGKuBDDuB44wDx.png?v=14062f2a040f)
 
-## 4. Tectonic significance of the multistage and multiple metamorphic events in the Lhasa terrane
+## 4. 多阶段变质事件的构造意义
 
 - <strong class="note-label">总结：</strong>
 
@@ -170,7 +170,7 @@
 
     ![image.png](https://files.whuseislab.com/resources/69Xaxgiy6B8JzY49XJt7gs/aPiYW27uZF8AbPvEvgRcFU.png?v=6a3b59a5e61a)
 
-## 5. Tectonic model of origin and evolution of the Lhasa terrane
+## 5. 拉萨地体起源与演化的构造模型
 
 - <strong class="note-label">总结：</strong>
 

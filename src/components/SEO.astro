@@ -1,5 +1,7 @@
 ---
-import { site } from "../data/site";
+import { locale } from "../i18n";
+
+const { site, enPath, zhPath, zh, path } = locale(Astro.url);
 
 interface Props {
   title?: string;
@@ -16,7 +18,7 @@ const {
 
 const pageTitle = title ? `${title} · ${site.shortName}` : site.name;
 const base = Astro.site ?? new URL(site.url);
-const canonical = new URL(Astro.url.pathname, base).href;
+const canonical = new URL(zh ? zhPath : enPath, base).href;
 const ogImage = new URL(image, base).href;
 ---
 
@@ -27,6 +29,14 @@ const ogImage = new URL(image, base).href;
 <title>{pageTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
+{path === "/404/" ? <meta name="robots" content="noindex" /> : (
+  <>
+    <link rel="alternate" hreflang="en" href={new URL(enPath, base).href} />
+    <link rel="alternate" hreflang="zh-CN" href={new URL(zhPath, base).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(enPath, base).href} />
+  </>
+)}
+<meta property="og:locale" content={zh ? "zh_CN" : "en_US"} />
 <meta name="theme-color" content="#155e9c" />
 
 <!-- If you change the favicon later, append ?v=2 (then ?v=3 …) to these URLs to

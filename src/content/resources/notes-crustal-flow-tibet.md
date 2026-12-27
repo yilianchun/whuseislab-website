@@ -20,11 +20,25 @@
 
 ## 摘要
 
+这篇综述讨论青藏高原地壳中的弱层，以及哪些观测可以用来判断地壳物质是否沿弱层流动。
+
+<details>
+<summary>查看原文摘录与批注</summary>
+
 Crustal weak zones &amp; Channel Flow
 
 ---
 
-## Lateral strain variations, and vertical strain and strength profiles in Tibet
+</details>
+
+## 青藏高原的横向应变差异与垂向强度分布
+
+水平变形可以用两种端元模型描述。第一种模型认为刚性块体沿断层挤出，第二种模型认为变形连续分布。GPS 观测更支持后者。深部变形很难直接测量，地壳与地幔可能协调变形，中下地壳也可能发生更快的韧性流动。
+
+“果冻三明治”模型认为上地壳和地幔较强，下地壳较弱。对震源深度的重新分析也引出了下地壳强于上地幔的解释。流动倾向于集中在强度最低处，其时间尺度与流动层厚度的三次方成反比。流体进入可能引起暂时性流动。
+
+<details>
+<summary>查看原文摘录与批注</summary>
 
 - <strong class="note-label">总结：</strong>
 
@@ -58,7 +72,14 @@ Crustal weak zones &amp; Channel Flow
 
         1. lower-crustal flow conjuction with uppwe-mantle flow
 
-## Modes of crustal flow and channel flow
+</details>
+
+## 地壳流动与通道流
+
+黏性或塑性变形都可视作流动。当黏度随深度出现低值并使水平运动集中于特定层位时，便可能形成通道流。两个端元分别为压力梯度驱动的泊肃叶流和边界剪切驱动的库埃特流。讨论涉及高原东缘、西北构造结和高喜马拉雅岩系，以及剥蚀如何使通道内的物质出露。
+
+<details>
+<summary>查看原文摘录与批注</summary>
 
 - <strong class="note-label">总结：</strong>
 
@@ -80,7 +101,20 @@ Crustal weak zones &amp; Channel Flow
 
     ![image.png](https://files.whuseislab.com/resources/ahMtxkn3Pnh4nLThmgwQLF/ph8LGrDjsfW4HcFnmTPbvF.png?v=70a1c73e0009)
 
-## Geophysical data bearing on crustal flow in Tibet
+</details>
+
+## 地壳流动的地球物理证据
+
+中法联合探测、PASSCAL 和 INDEPTH 等项目提供了多种约束。
+
+- **地形与热流。** 地形波长和有效弹性厚度反映岩石圈的力学性质。普嘎地区短距离内的热流变化提示浅部热源。
+- **地震深度与速度。** 笔记汇总的地震约 95% 位于 20 千米以上。震源深度可约束脆韧性转换。接收函数、P 波波形和面波成像揭示了地壳底部的高速层和拉萨地体中下地壳的低速带。岩性、温度、流体和部分熔融都可能改变波速。
+- **衰减与电导率。** 藏北地幔中 Sn 波衰减强，地壳中的 Lg 和 Pnl 波也有明显衰减。羊八井等地的高热流与高电导率可能反映岩浆活动，晶粒边界上连通的流体也会提高电导率。
+- **各向异性与反射。** SKS 分裂、接收函数和面波反映不同深度的应变记录。既有岩石组构也能产生各向异性，因此仅凭这些信号难以判断目前是否仍有流动。强反射亮点可能与流体有关，下地壳反射还可能来自剪切带或岩浆侵入。
+- **其他约束。** 卫星磁异常、石英相变、捕虏体、Pn 层析成像和热力学模拟可提供独立信息。
+
+<details>
+<summary>查看原文摘录与批注</summary>
 
 - <strong class="note-label">总结：</strong>
 
@@ -242,7 +276,14 @@ Crustal weak zones &amp; Channel Flow
 
     ![image.png](https://files.whuseislab.com/resources/ahMtxkn3Pnh4nLThmgwQLF/wpGUiE7j4yY4CtTPibJpaV.png?v=5d409ca3e009)
 
-## Physical properties inferred from geophysical observations
+</details>
+
+## 从地球物理观测推断物性
+
+藏南中地壳可能存在强度低值带。印度岩石圈向北下插，地表相对欧亚板块向北北东运动，中地壳向北的速度可能较低，形成相对向南的流动，为喜马拉雅强烈剥蚀区补充物质。嘉黎断裂以北，GPS 显示分布较广的东西向伸展。地表与地幔应变的相关性可能源自相似的边界条件，也可能反映层间耦合。北缘剥蚀速率较低，通道物质可能难以出露。
+
+<details>
+<summary>查看原文摘录与批注</summary>
 
 - <strong class="note-label">总结：</strong>
 
@@ -318,7 +359,14 @@ Crustal weak zones &amp; Channel Flow
 
     ![image.png](https://files.whuseislab.com/resources/ahMtxkn3Pnh4nLThmgwQLF/3ueCcP8QkTtp5Q22hbdLB8.png?v=acbf2ef3b108)
 
-## Summary
+</details>
+
+## 总结
+
+流体可削弱中下地壳。藏南的观测支持印度板块下插以及中地壳相对向南的泊肃叶型流动。藏北和藏东的模式更不确定，可能同时存在压力驱动和剪切驱动的弱耦合流动。
+
+<details>
+<summary>查看原文摘录与批注</summary>
 
 - <strong class="note-label">总结：</strong>
 
@@ -330,6 +378,9 @@ Crustal weak zones &amp; Channel Flow
 
 ---
 
+</details>
+
 ## 重要引用
+
 
 ---

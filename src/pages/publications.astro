@@ -1,11 +1,14 @@
 ---
+import { locale, areasZh } from "../i18n";
 import BaseLayout from "../components/BaseLayout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import PubList from "../components/PubList.astro";
 import { getPublications, getAreaCounts, AREA_LABELS, FILTER_GROUPS } from "../lib/content";
 import snapshot from "../content/publications/snapshot.json";
 
-const snapshotDate = new Intl.DateTimeFormat("en-US", {
+const { t } = locale(Astro.url);
+
+const snapshotDate = new Intl.DateTimeFormat(t("en-US", "zh-CN"), {
   dateStyle: "long", timeZone: "UTC",
 }).format(new Date(snapshot.retrieved));
 
@@ -18,21 +21,21 @@ const chip =
   "rounded-full border border-slate-300 px-3 py-1 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 data-[active]:border-primary-600 data-[active]:bg-primary-600 data-[active]:text-white";
 
 const filters = [
-  { key: "all", label: "All" },
-  { key: "pi", label: "PI first/last" },
-  { key: "collaboration", label: "Collaboration" },
-  { key: "openaccess", label: "Open access" },
+  { key: "all", label: t("All", "全部") },
+  { key: "pi", label: t("PI first/last", "负责人首位或末位署名") },
+  { key: "collaboration", label: t("Collaboration", "合作论文") },
+  { key: "openaccess", label: t("Open access", "开放获取") },
 ];
 ---
 
 <BaseLayout
-  title="Publications"
-  description="Selected publications by Jiangtao Li and collaborators, with verified bibliographic information and DOI links."
+  title={t("Publications", "论文发表")}
+  description={t("Selected publications by Jiangtao Li and collaborators, with verified bibliographic information and DOI links.", "李江涛及合作者的部分论文、书目信息与 DOI 链接。")}
 >
   <PageHeader
-    eyebrow="Research output"
-    title="Publications"
-    lead="Selected publications by Jiangtao Li and collaborators. Newest uses the first online date where available and an estimated month otherwise. Journal years may differ."
+    eyebrow={t("Research output", "科研成果")}
+    title={t("Publications", "论文发表")}
+    lead={t("Selected publications by Jiangtao Li and collaborators. Newest uses the first online date where available and an estimated month otherwise. Journal years may differ.", "这里收录了李江涛及合作者的部分论文。按时间排序时优先采用首次在线发表日期，缺少该信息时使用估算月份，可能与期刊卷期年份不同。")}
   />
   <div class="container-page pt-10 pb-12">
     <div class="mb-8 space-y-3">
@@ -46,7 +49,7 @@ const filters = [
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h18M6 12h12M10 19h4" />
         </svg>
-        Filters
+        {t("Filters", "筛选")}
       </button>
 
       <div id="pub-filters" class="hidden space-y-3 md:block">
@@ -61,12 +64,12 @@ const filters = [
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <span class="mr-1 text-xs font-semibold tracking-wide text-slate-500 uppercase">Area</span>
-        <button class={chip} data-area="all" data-active aria-pressed="true">All areas</button>
+          <span class="mr-1 text-xs font-semibold tracking-wide text-slate-500 uppercase">{t("Area", "研究方向")}</span>
+        <button class={chip} data-area="all" data-active aria-pressed="true">{t("All areas", "全部方向")}</button>
         {
           areaChips.map((slug) => (
             <button class={chip} data-area={slug} aria-pressed="false">
-              {AREA_LABELS[slug]}{" "}
+              {t(AREA_LABELS[slug], areasZh[slug])}{" "}
               <span class="opacity-70">({areaCounts[slug] ?? 0})</span>
             </button>
           ))
@@ -78,15 +81,15 @@ const filters = [
         <input
           type="search"
           id="pub-search"
-          aria-label="Search publications by title, author, journal, year or DOI"
-          placeholder="Title, author, journal, year or DOI…"
+          aria-label={t("Search publications by title, author, journal, year or DOI", "按题名、作者、期刊、年份或 DOI 搜索论文")}
+          placeholder={t("Title, author, journal, year or DOI…", "题名、作者、期刊、年份或 DOI…")}
           class="min-w-56 flex-1 rounded-md border border-slate-300 px-3 py-1.5 text-sm focus:border-primary-500 focus:outline-none"
         />
         <div class="flex items-center gap-2 text-sm text-slate-600">
-          <span>Sort</span>
-          <button class={chip} data-sort="date" data-active aria-pressed="true">Newest</button>
+          <span>{t("Sort", "排序")}</span>
+          <button class={chip} data-sort="date" data-active aria-pressed="true">{t("Newest", "最新发表")}</button>
           {hasCitations && (
-            <button class={chip} data-sort="citations" aria-pressed="false">Most cited</button>
+            <button class={chip} data-sort="citations" aria-pressed="false">{t("Most cited", "引用最多")}</button>
           )}
         </div>
         <span id="pub-count" role="status" aria-live="polite" aria-atomic="true" class="text-sm text-slate-600"></span>
@@ -97,12 +100,12 @@ const filters = [
 
     {hasCitations && (
       <p class="mt-8 text-sm text-slate-500">
-        Citation counts, where shown, are a Google Scholar snapshot from <time datetime={snapshot.retrieved}>{snapshotDate}</time>.
+        {t("Citation counts, where shown, are a Google Scholar snapshot from ", "引用次数来自谷歌学术，统计日期为 ")}<time datetime={snapshot.retrieved}>{snapshotDate}</time>{t(".", "。")}
       </p>
     )}
 
     <p id="pub-empty" class="hidden py-10 text-center text-slate-600">
-      No publications match your filters.
+      {t("No publications match your filters.", "没有符合筛选条件的论文。")}
     </p>
   </div>
 
@@ -172,7 +175,8 @@ const filters = [
         li.hidden = !show;
         if (show) n++;
       }
-      if (countEl) countEl.textContent = `${n} of ${items.length}`;
+      if (countEl) countEl.textContent = document.documentElement.lang === "zh-CN"
+        ? `显示 ${n} 篇，共 ${items.length} 篇` : `${n} of ${items.length}`;
       if (emptyEl) emptyEl.classList.toggle("hidden", n !== 0);
     }
 
@@ -222,6 +226,27 @@ const filters = [
       applyFilter();
     }
     window.addEventListener("hashchange", readAreaHash);
+
+    const params = new URLSearchParams(location.search);
+    if (search) search.value = params.get("q") ?? "";
+    filterBtns.find((b) => b.dataset.filter === params.get("filter"))?.click();
+    sortBtns.find((b) => b.dataset.sort === params.get("sort"))?.click();
+
+    // Carry the current controls across editions, without adding every keystroke to history.
+    document.querySelectorAll<HTMLAnchorElement>("a[data-language]").forEach((anchor) => {
+      anchor.addEventListener("click", () => {
+        const url = new URL(anchor.href);
+        for (const [key, value] of [
+          ["filter", filter === "all" ? "" : filter],
+          ["sort", sort === "date" ? "" : sort],
+          ["q", search?.value ?? ""],
+        ]) {
+          if (value) url.searchParams.set(key, value);
+          else url.searchParams.delete(key);
+        }
+        anchor.href = url.href;
+      });
+    });
 
     fillCounts();
     readAreaHash();

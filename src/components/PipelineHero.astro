@@ -1,23 +1,26 @@
 ---
+import { locale } from "../i18n";
+
+const { t, link } = locale(Astro.url);
 interface Props {
   class?: string;
 }
 const { class: className } = Astro.props;
 
 const steps = [
-  { id: "data", title: "Seismic Data", caption: "Stations & Waveforms", href: "/research/" },
-  { id: "processing", title: "Processing", caption: "Quality Control & Analysis", href: "/research/#ambient-noise" },
-  { id: "imaging", title: "Imaging", caption: "Tomography & Joint inversion", href: "/research/#joint-inversion" },
-  { id: "interpretation", title: "Interpretation", caption: "Structures & Tectonics", href: "/research/#structure-tectonics" },
-  { id: "applications", title: "Applications", caption: "Monitoring Subsurface changes", href: "/research/#ambient-noise" },
+  { id: "data", title: t("Seismic Data", "地震数据"), caption: t("Stations & Waveforms", "台站与波形"), href: "/research/" },
+  { id: "processing", title: t("Processing", "数据处理"), caption: t("Quality Control & Analysis", "质量控制与分析"), href: "/research/#ambient-noise" },
+  { id: "imaging", title: t("Imaging", "地球物理成像"), caption: t("Tomography & Joint inversion", "层析成像与联合反演"), href: "/research/#joint-inversion" },
+  { id: "interpretation", title: t("Interpretation", "地质解释"), caption: t("Structures & Tectonics", "地球结构与构造"), href: "/research/#structure-tectonics" },
+  { id: "applications", title: t("Applications", "研究应用"), caption: t("Monitoring Subsurface changes", "地下介质变化监测"), href: "/research/#ambient-noise" },
 ] as const;
 ---
 
-<section class:list={["pipeline", className]} aria-label="Our research workflow">
+<section class:list={["pipeline", className]} aria-label={t("Our research workflow", "研究流程")}>
   <ol class="steps">
     {steps.map((step) => (
       <li class="step">
-        <a href={step.href} class="step-link">
+        <a href={link(step.href)} class="step-link">
           <div class="icon">
             <svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
               {step.id === "data" && (

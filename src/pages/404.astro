@@ -1,19 +1,21 @@
 ---
+import { locale } from "../i18n";
 import BaseLayout from "../components/BaseLayout.astro";
+
+const { link, t } = locale(Astro.url);
 ---
 
-<BaseLayout title="Page not found">
+<BaseLayout title={t("Page not found", "未找到页面")}>
   <div class="container-page flex flex-col items-center py-28 text-center">
     <p class="font-serif text-6xl font-semibold text-primary-700">404</p>
-    <h1 class="mt-4 font-serif text-2xl text-slate-900">Page not found</h1>
+    <h1 class="mt-4 font-serif text-2xl text-slate-900">{t("Page not found", "未找到页面")}</h1>
     <p class="mt-3 max-w-md text-slate-600">
-      The page you're looking for doesn't exist or may have moved in our recent
-      site rebuild.
+      {t("The page you're looking for doesn't exist or may have moved in our recent site rebuild.", "你访问的页面不存在，或已在网站改版时迁移。")}
     </p>
     <a
-      href="/"
+      href={link("/")}
       class="mt-8 rounded-md bg-primary-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-800"
-      >Back to home</a
+      >{t("Back to home", "返回首页")}</a
     >
   </div>
 </BaseLayout>

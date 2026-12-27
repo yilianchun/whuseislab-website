@@ -1,19 +1,25 @@
 ---
+import { locale } from "../i18n";
 import Headshot from "./Headshot.astro";
 import BaseLayout from "./BaseLayout.astro";
 import type { Person } from "../lib/content";
+
+const { t, zh, link, roleLabel } = locale(Astro.url);
 
 interface Props {
   person: Person;
 }
 const { person } = Astro.props;
-const { name, nameZh, role, title, headshot, links } = person.data;
+const { nameZh, headshot, links } = person.data;
+const name = zh && nameZh ? nameZh : person.data.name;
+const role = roleLabel(person.data.role);
+const title = person.data.title && roleLabel(person.data.title);
 const researchgateLabel = links.researchgate?.includes("/scientific-contributions/")
-  ? "ResearchGate publication record"
-  : "ResearchGate profile";
+  ? t("ResearchGate publication record", "ResearchGate 论文记录")
+  : t("ResearchGate profile", "ResearchGate 主页");
 const showResearchgate = person.id !== "jiangtao-li" && Boolean(links.researchgate);
 
-const initials = name
+const initials = person.data.name
   .split(",")[0]
   .split(/\s+/)
   .map((t) => t[0])
@@ -24,9 +30,9 @@ const initials = name
 
 type LinkType = "email" | "website" | "scholar" | "orcid" | "twitter" | "linkedin";
 const linkItems = [
-  links.email && { type: "email", label: "Email", href: `mailto:${links.email}` },
-  links.website && { type: "website", label: "Website", href: links.website },
-  links.scholar && { type: "scholar", label: "Google Scholar", href: links.scholar },
+  links.email && { type: "email", label: t("Email", "邮箱"), href: `mailto:${links.email}` },
+  links.website && { type: "website", label: t("Website", "个人网站"), href: links.website },
+  links.scholar && { type: "scholar", label: t("Google Scholar", "谷歌学术"), href: links.scholar },
   links.orcid && { type: "orcid", label: "ORCID", href: links.orcid },
   links.twitter && { type: "twitter", label: "X / Twitter", href: links.twitter },
   links.linkedin && { type: "linkedin", label: "LinkedIn", href: links.linkedin },
@@ -64,11 +70,11 @@ const ICONS: Record<LinkType, { d: string; color?: string }> = {
   <header class="bg-gradient-to-b from-primary-50 to-white">
     <div class="container-page pt-9 pb-8">
       <a
-        href="/people/"
+        href={link("/people/")}
         class="group inline-flex items-center gap-1 text-sm font-medium text-primary-700 transition-colors hover:text-accent-600"
       >
         <span class="transition-transform group-hover:-translate-x-0.5" aria-hidden="true">&larr;</span>
-        All people
+        {t("All people", "全部成员")}
       </a>
       <div class="mt-6 grid gap-8 sm:grid-cols-[11rem_1fr] sm:items-center">
         <div class="mx-auto h-44 w-44 overflow-hidden rounded-full shadow-sm ring-1 ring-slate-200 sm:mx-0">
@@ -92,8 +98,8 @@ const ICONS: Record<LinkType, { d: string; color?: string }> = {
           <h1 class="flex flex-wrap items-baseline gap-x-3 font-serif text-3xl text-slate-900 max-[360px]:text-2xl sm:text-4xl">
             <span>{name}</span>
             {nameZh && (
-              <span lang="zh-Hans" class="-translate-y-0.5 font-sans text-2xl tracking-wide whitespace-nowrap max-[360px]:text-xl sm:text-3xl">
-                {nameZh}
+              <span lang={t("zh-CN", "en")} class="-translate-y-0.5 font-sans text-2xl tracking-wide whitespace-nowrap max-[360px]:text-xl sm:text-3xl">
+                {zh ? person.data.name : nameZh}
               </span>
             )}
           </h1>

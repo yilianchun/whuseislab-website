@@ -20,11 +20,23 @@
 
 ## 摘要
 
+论文利用区域地震记录中 Sn 与 Lg 的振幅比，判断震源在莫霍面之上还是之下。高阶 Love 波的不同模式随震源深度而改变激发强度。作者利用藏南已知事件检验方法，并在藏西北识别出两次上地幔地震。
+
+<details>
+<summary>查看原文摘录与批注</summary>
+
 <strong>We discriminate（区分） upper-mantle earthquakes from crustal earthquakes based on the amplitude ratio of seismic waves Sn and Lg (‘Sn/Lg’)</strong>, a prominent（突出的） feature of regional seismograms that is visible to the naked eye. Crucially, our new method uses only the waveforms of the candidate earthquake, unlike previous methods to identify upper-mantle earthquakes that introduce potentially large errors by comparing hypocentral（震源定位） depths with independent measures of crustal thickness. <strong>Our synthetics show that the Love-wave higher modes that form individual Sn and Lg Airy phases on the transverse component are preferentially excited when the source is respectively below or above the Moho</strong>（本文的重要依据，莫霍面上下的地震会分别生成两种不同的波）. We use three previously recognized mantle events from southern Tibet to validate our new approach and show that focal mechanism, intrinsic attenuation, geometrical spreading etc., can be ignored to first order. We then identify two new upper-mantle earthquakes in NW Tibet where, previously, only lower-crustal events had been reliably demonstrated, thereby showing this NW-Tibet lithosphere is seismogenic at all depths i.e. that upper-mantle and lower-crustal earthquakes co-exist. Our method has potential for expanding the global catalog of continental earthquakes reliably determined to be close above or close below the Moho.
 
 ---
 
-## 1.Introduction
+</details>
+
+## 1. 研究背景
+
+大陆内部大多数地震发生在脆性上地壳。靠近莫霍面的少量深部事件为研究岩石圈强度提供了线索。横向分量上的 Lg 主要由高阶 Love 波叠加形成，典型群速度为 3.1–3.6 千米每秒。相应的位移特征函数主要分布在地壳内。Sn 则与延伸至地幔的波导有关。
+
+<details>
+<summary>查看原文摘录与批注</summary>
 
 - <strong class="note-label">总结：</strong>
 
@@ -56,7 +68,14 @@
 
     ![image.png](https://files.whuseislab.com/resources/qR66JUitsbY84cR4ZkrAkC/tNFVfDmV3V6Kqbm7DeyqsT.png?v=bd89e6dfa830)
 
-## 2.Theoretical basis
+</details>
+
+## 2. 理论基础
+
+远场 Love 波振幅谱取决于震源矩张量、方位角、距离、相速度、群速度及震源深度处的特征函数。对于不含 M₁₃ 和 M₂₃ 项的震源，振幅谱与震源位置的位移特征函数成正比。特征向量可以按常数归一化。这里的一维模型没有完整考虑真实场地条件、几何扩散和本征衰减。
+
+<details>
+<summary>查看原文摘录与批注</summary>
 
 - <strong class="note-label">总结：</strong>
 
@@ -74,7 +93,14 @@
 
     1. As a result, Eq. (1) predicts no site effects for our 1D model, although such effects are expected in real data. Likewise, we have not included the ubiquitous（普遍存在的） propagation effects of geometrical spreading（几何扩散） and intrinsic attenuation（本征衰减）
 
-## 3.Numerical validation（数值验证）
+</details>
+
+## 3. 数值验证
+
+作者使用广义特征值问题谱配置法（GESC）求解 Love 波简正模式。地壳震源更容易激发 Lg，震源进入地幔并达到一定深度后，Lg 的激发明显减弱。合成记录分离出深度、方位角和滑动方向的影响。下图对比了频散曲线及位移、应变特征函数。
+
+<details>
+<summary>查看原文摘录与批注</summary>
 
 - <strong class="note-label">总结：</strong>
 
@@ -102,7 +128,14 @@
 
     <strong>图片说明：</strong>Lg and Sn Airy phases. Each row shows dispersion curves （频散曲线）(left column) for a randomly selected mode, and displacement- and strain-eigenfunction normalized amplitudes at two random example frequencies (A and B) corresponding to Lg and Sn Airy phases (middle and right columns). The eigenfunctions are normalized to the largest displacement, but the ratio of the eigenfunctions at different depths (which defines the eigenvector) is preserved. Gray dashed lines in the dispersion plots indicate a separation of Lg (&lt; 4 km/s) and Sn (&gt; 4 km/s) group/traveling velocities. Phase velocities are indicative of the turning velocity/depth for their corresponding Airy phases.Note that frequency scales vary in left column。
 
-## 4.Parameterizing Lg and Sn amplitude(参数化两种波的振幅)
+</details>
+
+## 4. Lg 与 Sn 的振幅参数化
+
+观测振幅与震源谱、几何扩散、本征衰减和仪器响应等有关。经典模型中，Lg 的几何扩散项随距离减小，而 Sn 的对应项还受频率和地球曲率影响。在研究采用的模型中，距离超过约 500 千米后，Sn/Lg 的对数随距离近似线性增大。作者采用经验去趋势处理，减少距离效应。
+
+<details>
+<summary>查看原文摘录与批注</summary>
 
 - <strong class="note-label">总结：</strong>
 
@@ -148,7 +181,14 @@
 
     c. As b, but for source depths close to the Moho (shown with a blue line). Sn and Lg amplitude ratios are labeled on the right vertical axis. d. Radiation patterns of Sn, Lg and Sn/Lg for two sources at two different depths (multiplied by arbitrary scalars to enable plotting on the same axes; for the 12-km case, a = 20, b = 5; for the 100-km source depths, a = 1, b = 0.1).
 
-## 5.Data
+</details>
+
+## 5. 数据与观测
+
+研究使用青藏高原流动台阵记录的 12 次地震，包括 PASSCAL 和 HiCLIMB 观测。作者在区域对比中用 Sn/Lg 等于 2 作为经验分界。藏北部分路径穿过 Sn 衰减强烈的区域，可能使地幔事件的比值降低。藏西两次较深事件 WT1 和 WT2 的记录中，超过 85% 的波形满足 Sn/Lg 大于或等于 2。
+
+<details>
+<summary>查看原文摘录与批注</summary>
 
 - <strong class="note-label">总结：</strong>
 
@@ -198,7 +238,14 @@
 
     Blue triangles in f: log10 ratio of Sn/Lg ratios of WT1 and 04-251.
 
-## 6.Possible complicating amplitude effects
+</details>
+
+## 6. 影响振幅的其他因素
+
+横向衰减差异、场地效应、莫霍面起伏和波导泄漏都可能改变振幅。研究主要选用位于高原内部的震源和台站，以减少大陆边缘和俯冲带对 Sn、Lg 传播的影响。
+
+<details>
+<summary>查看原文摘录与批注</summary>
 
 - <strong class="note-label">总结：</strong>
 
@@ -210,7 +257,14 @@
 
     1. In the unusual case that the mantle lid has decreasing velocity with depth even after earth-flattening (e.g. Helmberger, 1972), the Sn waveguide is inactivated but the Sa waveguide is unaffected (Supplementary Materials S10), suggesting that our discriminant will still work.
 
-## 7.Interpretations
+</details>
+
+## 7. 结果解释
+
+作者将藏西北事件的震中和深度与已有定位对照，利用沿板块汇聚方向的剖面讨论下地壳与上地幔地震共存的可能性。
+
+<details>
+<summary>查看原文摘录与批注</summary>
 
 - <strong class="note-label">总结：</strong>
 
@@ -226,7 +280,14 @@
 
     <strong> b. </strong>Earthquakes (symbols as in a) plotted by distance from the KXF collapsed perpendicular to plate-convergence direction onto a true-scale cross-section (same scale as map) striking 009◦. Depth scale plotted below +5 km a.s.l. Mean elevation (black line) and gray envelope of min. and max. values calculated perpendicular to cross-section over central 140 km of KXF-ATF.For events prefixed ‘K’, we plot depths of Chen and Yang (2004) (solid squares) and of Priestley et al (2008) (open gray squares). Thick light-gray dashed line is Gilligan et al (2015) smoothed Moho, spanning ± 5 km to capture contour variability across 009◦ strike-direction. Less-thick darker-gray dashed line is Moho from Wittlinger et al (2004, their figure 4c). Red numbers/white circles (Moho depths) are plotted vertically below stations of Wittlinger et al (2004) but represent average of P s conversions spanning &gt; 50 km laterally. Dashed red line: inferred geometry of KXF/ATF honoring Wittlinger et al (2004) receiver-function image and also placing all deep hypocenters in Indian cratonic mantle
 
-## 8.Conclusion
+</details>
+
+## 8. 结论
+
+Sn/Lg 的判别依赖区域台阵记录和多次地震的对照。判别阈值具有区域性，改变阈值会影响个别事件的分类。应用到其他地区时，需要考虑强衰减区、板块边界及莫霍面突变等传播条件。
+
+<details>
+<summary>查看原文摘录与批注</summary>
 
 - <strong class="note-label">总结：</strong>
 
@@ -238,7 +299,12 @@
 
 ---
 
+</details>
+
 ## 重要引用
+
+下图保留了原笔记中有关 Sn 和 Lg 的参考资料。
+
 
 ---
 

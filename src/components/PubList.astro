@@ -1,8 +1,11 @@
 ---
+import { locale } from "../i18n";
 import { getCollection } from "astro:content";
 import Headshot from "./Headshot.astro";
 import type { Publication } from "../lib/content";
 import { authorIsPerson, personKey, menteeMatcher } from "../lib/content";
+
+const { zh, t, link } = locale(Astro.url);
 
 interface Props {
   pubs: Publication[];
@@ -41,10 +44,10 @@ const labPeopleFor = (p: Publication) => {
 
 const shortName = (name: string) => name.split(",")[0].trim();
 const anyMarks = pubs.some((p) => p.data.coFirstSenior.length > 0);
-const onlineDate = new Intl.DateTimeFormat("en-GB", {
+const onlineDate = new Intl.DateTimeFormat(t("en-GB", "zh-CN"), {
   day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
 });
-const estimatedMonth = new Intl.DateTimeFormat("en-GB", {
+const estimatedMonth = new Intl.DateTimeFormat(t("en-GB", "zh-CN"), {
   month: "short", year: "numeric", timeZone: "UTC",
 });
 ---
@@ -53,7 +56,7 @@ const estimatedMonth = new Intl.DateTimeFormat("en-GB", {
   {
     pubs.map((p) => {
       const d = p.data;
-      const link = d.doi ? `https://doi.org/${d.doi}` : d.url;
+      const external = d.doi ? `https://doi.org/${d.doi}` : d.url;
       const search = [
         d.title, ...d.authors, ...d.authors.map((a) => findPerson(a)?.nameZh),
         d.journal, d.year, d.doi && `https://doi.org/${d.doi}`,
@@ -85,10 +88,10 @@ const estimatedMonth = new Intl.DateTimeFormat("en-GB", {
           data-areas={d.areas.join(" ")}
           data-search={search}
         >
-          <p class="font-medium text-slate-900">
-            {link ? (
+          <p lang="en" class="font-medium text-slate-900">
+            {external ? (
               <a
-                href={link}
+                href={external}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="hover:text-primary-700 hover:underline"
@@ -111,7 +114,7 @@ const estimatedMonth = new Intl.DateTimeFormat("en-GB", {
                   <span class="au">
                     {person ? (
                       <a
-                        href={`/people/${person.slug}/`}
+                        href={link(`/people/${person.slug}/`)}
                         class="font-medium text-slate-900 hover:text-primary-700 hover:underline"
                       >{a}</a>
                     ) : (
@@ -126,10 +129,11 @@ const estimatedMonth = new Intl.DateTimeFormat("en-GB", {
                 type="button"
                 data-authors-toggle
                 aria-expanded="false"
-                data-more={`… +${d.authors.length - 12} more`}
+                data-more={t(`… +${d.authors.length - 12} more`, `另有 ${d.authors.length - 12} 位作者`)}
+                data-less={t("show fewer", "收起作者")}
                 class="ml-1 whitespace-nowrap text-primary-700 hover:underline"
               >
-                … +{d.authors.length - 12} more
+                {t(`… +${d.authors.length - 12} more`, `另有 ${d.authors.length - 12} 位作者`)}
               </button>
             )}
           </p>
@@ -141,8 +145,8 @@ const estimatedMonth = new Intl.DateTimeFormat("en-GB", {
             {" · "}
             <span class="inline-block">
               {d.sortDate.length === 10
-                ? <time datetime={d.sortDate}>Online {onlineDate.format(new Date(d.sortDate))}</time>
-                : <span>Est. {estimatedMonth.format(new Date(d.sortDate))}</span>}
+                ? <time datetime={d.sortDate}>{t("Online", "在线发表")} {onlineDate.format(new Date(d.sortDate))}</time>
+                : <span>{t("Est.", "约")} {estimatedMonth.format(new Date(d.sortDate))}</span>}
             </span>
           </p>
 
@@ -150,7 +154,7 @@ const estimatedMonth = new Intl.DateTimeFormat("en-GB", {
             <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
               {labPeople.map((m) => (
                 <a
-                  href={`/people/${m.slug}/`}
+                  href={link(`/people/${m.slug}/`)}
                   class="group flex items-center gap-2"
                   title={m.name}
                 >
@@ -164,7 +168,7 @@ const estimatedMonth = new Intl.DateTimeFormat("en-GB", {
                     />
                   )}
                   <span class="text-xs text-slate-600 group-hover:text-primary-700">
-                    {shortName(m.name)}
+                    {zh && m.nameZh ? m.nameZh : shortName(m.name)}
                   </span>
                 </a>
               ))}
@@ -174,27 +178,27 @@ const estimatedMonth = new Intl.DateTimeFormat("en-GB", {
           <div class="mt-2 flex flex-wrap items-center gap-2 text-xs">
             {typeof d.citations === "number" && (
               <span class="rounded-full bg-amber-100 px-2 py-0.5 font-medium text-amber-800">
-                Cited by {d.citations}
+                {t(`Cited by ${d.citations}`, `被引 ${d.citations} 次`)}
               </span>
             )}
             {menteeLed && (
               <span class="rounded-full bg-accent-100 px-2 py-0.5 font-medium text-accent-700">
-                Mentee-led
+                {t("Mentee-led", "学生第一作者")}
               </span>
             )}
             {d.piFirstOrSenior && (
               <span class="rounded-full bg-primary-100 px-2 py-0.5 font-medium text-primary-700">
-                PI first/last
+                {t("PI first/last", "负责人首位或末位署名")}
               </span>
             )}
             {collaboration && (
               <span class="rounded-full bg-slate-200 px-2 py-0.5 font-medium text-slate-600">
-                Collaboration
+                {t("Collaboration", "合作论文")}
               </span>
             )}
             {d.openAccess && (
               <span class="rounded-full bg-emerald-100 px-2 py-0.5 font-medium text-emerald-700">
-                Open access
+                {t("Open access", "开放获取")}
               </span>
             )}
             {d.doi && (
@@ -214,7 +218,7 @@ const estimatedMonth = new Intl.DateTimeFormat("en-GB", {
                 rel="noopener noreferrer"
                 class="text-primary-700 hover:underline"
               >
-                Scholar
+                {t("Scholar", "谷歌学术")}
               </a>
             )}
           </div>
@@ -227,7 +231,7 @@ const estimatedMonth = new Intl.DateTimeFormat("en-GB", {
 {
   anyMarks && (
     <p class="mt-4 text-xs text-slate-600">
-      <sup class="font-semibold text-slate-600">*</sup> co-first / co-senior author
+      <sup class="font-semibold text-slate-600">*</sup> {t("co-first / co-senior author", "共同第一作者或共同资深作者")}
     </p>
   )
 }
@@ -240,7 +244,7 @@ const estimatedMonth = new Intl.DateTimeFormat("en-GB", {
       if (!authors) return;
       const clamped = authors.classList.toggle("clamped");
       btn.setAttribute("aria-expanded", String(!clamped));
-      btn.textContent = clamped ? (btn.dataset.more ?? "more") : "show fewer";
+      btn.textContent = clamped ? (btn.dataset.more ?? "more") : (btn.dataset.less ?? "show fewer");
     });
   });
 </script>

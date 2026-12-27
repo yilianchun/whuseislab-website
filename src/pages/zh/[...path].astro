@@ -1,0 +1,37 @@
+---
+import Home from "../index.astro";
+import People from "../people/index.astro";
+import Profile, { getStaticPaths as profiles } from "../people/[slug].astro";
+import Research from "../research.astro";
+import Publications from "../publications.astro";
+import Life from "../lab-life.astro";
+import Resources from "../resources.astro";
+import Resource, { getStaticPaths as resources } from "../resources/[slug].astro";
+import Contact from "../contact.astro";
+import NotFound from "../404.astro";
+
+type Props =
+  | { profile: Awaited<ReturnType<typeof profiles>>[number]["props"] }
+  | { resourcePage: Awaited<ReturnType<typeof resources>>[number]["props"] }
+  | { page: string };
+
+// Reuse the original templates and collections, including every new member and note.
+export async function getStaticPaths() {
+  return [
+    ...[undefined, "people", "research", "publications", "lab-life", "resources", "contact", "404"]
+      .map((path) => ({ params: { path }, props: { page: path ?? "home" } })),
+    ...(await profiles()).map(({ params, props }) => ({ params: { path: "people/" + params.slug }, props: { profile: props } })),
+    ...(await resources()).map(({ params, props }) => ({ params: { path: "resources/" + params.slug }, props: { resourcePage: props } })),
+  ];
+}
+
+const pages = {
+  home: Home, people: People, research: Research, publications: Publications,
+  "lab-life": Life, resources: Resources, contact: Contact, "404": NotFound,
+};
+const props = Astro.props;
+const Page = "page" in props ? pages[props.page as keyof typeof pages] : Home;
+---
+{"profile" in props ? <Profile {...props.profile} />
+  : "resourcePage" in props ? <Resource {...props.resourcePage} />
+  : <Page />}

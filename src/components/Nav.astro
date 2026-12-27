@@ -1,7 +1,8 @@
 ---
-import { site } from "../data/site";
+import { locale } from "../i18n";
 
-const pathname = Astro.url.pathname.replace(/\/?$/, "/");
+const { site, t, link, path: pathname, enPath, zhPath, lang } = locale(Astro.url);
+
 const isActive = (href: string) =>
   href === "/"
     ? pathname === "/"
@@ -25,9 +26,9 @@ const linkClass = (href: string, mobile = false) => {
 >
   <nav
     class="container-page flex h-16 items-center justify-between"
-    aria-label="Primary"
+    aria-label={t("Primary", "主导航")}
   >
-    <a href="/" class="brand-logo group flex items-center gap-2.5">
+    <a href={link("/")} class="brand-logo group flex items-center gap-2.5">
       <svg
         viewBox="0 0 64 64"
         aria-hidden="true"
@@ -61,7 +62,7 @@ const linkClass = (href: string, mobile = false) => {
         site.nav.map((item) => (
           <li>
             <a
-              href={item.href}
+              href={link(item.href)}
               aria-current={isActive(item.href) ? "page" : undefined}
               class:list={[
                 "desktop-nav-link relative rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors",
@@ -75,6 +76,19 @@ const linkClass = (href: string, mobile = false) => {
       }
     </ul>
 
+    <div role="group" aria-label={t("Language", "语言")} class="ml-auto flex rounded-full border border-slate-200 bg-slate-50 p-0.5 text-sm font-medium lg:ml-0">
+      {[
+        { code: "en", label: "EN", title: "English", href: enPath },
+        { code: "zh-CN", label: "中文", title: "中文", href: zhPath },
+      ].map(({ code, label, title, href }) => (
+        <a href={href} lang={code} hreflang={code} aria-label={title} data-language={code}
+          aria-current={lang === code ? "true" : undefined}
+          class="rounded-full px-3 py-1.5 text-slate-600 hover:text-primary-800 aria-current:bg-primary-700 aria-current:text-white">
+          {label}
+        </a>
+      ))}
+    </div>
+
     <!-- Mobile toggle -->
     <button
       type="button"
@@ -83,7 +97,7 @@ const linkClass = (href: string, mobile = false) => {
       aria-controls="mobile-menu"
       aria-expanded="false"
     >
-      <span class="sr-only">Toggle navigation menu</span>
+      <span class="sr-only">{t("Toggle navigation menu", "展开或收起导航菜单")}</span>
       <svg
         class="nav-icon-open h-6 w-6"
         fill="none"
@@ -120,7 +134,7 @@ const linkClass = (href: string, mobile = false) => {
         site.nav.map((item) => (
           <li>
             <a
-              href={item.href}
+              href={link(item.href)}
               aria-current={isActive(item.href) ? "page" : undefined}
               class:list={[
                 "block rounded-md px-3 py-2 text-base font-medium transition-colors",
@@ -135,6 +149,28 @@ const linkClass = (href: string, mobile = false) => {
     </ul>
   </div>
 </header>
+
+<script is:inline>
+  for (const anchor of document.querySelectorAll("a[data-language]")) {
+    const update = () => {
+      anchor.search = location.search;
+      anchor.hash = location.hash;
+      const mapping = document.querySelector("article[data-alternate-anchors]");
+      if (mapping && location.hash && !anchor.hasAttribute("aria-current")) {
+        try {
+          const other = JSON.parse(mapping.dataset.alternateAnchors)[decodeURIComponent(location.hash.slice(1))];
+          if (typeof other === "string") anchor.hash = other;
+        } catch { /* Keep malformed fragments unchanged. */ }
+      }
+    };
+    document.addEventListener("DOMContentLoaded", update);
+    window.addEventListener("hashchange", update);
+    anchor.addEventListener("click", () => {
+      update();
+      try { localStorage.setItem("lab-language", anchor.dataset.language); } catch {}
+    });
+  }
+</script>
 
 <script>
   const toggle = document.getElementById("nav-toggle");
