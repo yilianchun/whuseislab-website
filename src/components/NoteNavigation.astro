@@ -183,7 +183,7 @@ const sections = headings.filter(({ depth }) => depth === 2 || depth === 3);
   .note-end { grid-column: 1; display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0; font-size: 14px; }
   .note-end-back { display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border: 1px solid #d4e0ec; border-radius: 6px; color: #124d80; }
   .note-end-back:hover { border-color: #79b5e2; background: #f5f9fc; }
-  .note-end-top { color: #64748b; white-space: nowrap; }
+  .note-end-top { display: inline-flex; align-items: center; gap: 6px; color: #64748b; white-space: nowrap; }
   .note-end-top:hover { color: #124d80; }
   @media (max-width: 1199px) {
     .note-layout { display: block; }

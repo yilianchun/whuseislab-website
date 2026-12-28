@@ -1,4 +1,5 @@
 ---
+import NavArrow from "../../components/NavArrow.astro";
 import { locale } from "../../i18n";
 import { getCollection, render } from "astro:content";
 import { resourceText } from "../../i18n/resources";
@@ -41,7 +42,10 @@ const isNote = resource.data.section === "notes" && resource.data.order === 0;
 
 <BaseLayout title={title} description={description}>
   <PageHeader eyebrow={t("Resources", "学习资源")} titleLang={lang} leadLang={lang} title={title} lead={resource.data.order > 0 ? undefined : description} anchorId={isNote ? "note-top" : undefined} compact>
-    <a slot="before-eyebrow" href={parentHref} class="mb-5 inline-block text-sm text-primary-700 hover:underline">← {parent ? text(parent).title : t("All resources", "全部资源")}</a>
+    <a slot="before-eyebrow" href={parentHref} class="group mb-5 inline-flex items-center gap-2 text-sm text-primary-700 hover:underline">
+      <NavArrow direction="left" />
+      {parent ? text(parent).title : t("All resources", "全部资源")}
+    </a>
   </PageHeader>
   <div class="container-page pt-3.5 pb-12">
     <NoteNavigation enabled={isNote} headings={headings} parentHref={parentHref}>

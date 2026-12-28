@@ -1,4 +1,5 @@
 ---
+import NavArrow from "./NavArrow.astro";
 import { locale } from "../i18n";
 import Headshot from "./Headshot.astro";
 import BaseLayout from "./BaseLayout.astro";
@@ -71,9 +72,9 @@ const ICONS: Record<LinkType, { d: string; color?: string }> = {
     <div class="container-page pt-9 pb-8">
       <a
         href={link("/people/")}
-        class="group inline-flex items-center gap-1 text-sm font-medium text-primary-700 transition-colors hover:text-accent-600"
+        class="group inline-flex items-center gap-2 text-sm font-medium text-primary-700 transition-colors hover:text-accent-600"
       >
-        <span class="transition-transform group-hover:-translate-x-0.5" aria-hidden="true">&larr;</span>
+        <NavArrow direction="left" />
         {t("All people", "全部成员")}
       </a>
       <div class="mt-6 grid gap-8 sm:grid-cols-[11rem_1fr] sm:items-center">
