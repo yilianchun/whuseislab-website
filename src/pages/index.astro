@@ -1,13 +1,15 @@
 ---
+import { locale } from "../i18n";
 import { Image } from "astro:assets";
 import { getEntry } from "astro:content";
 import BaseLayout from "../components/BaseLayout.astro";
-import { site } from "../data/site";
 import { getPublications } from "../lib/content";
 import PubList from "../components/PubList.astro";
 import PipelineHero from "../components/PipelineHero.astro";
 import labPhoto from "../assets/gallery/graduation-2024-06.webp";
 import { photoTransform } from "../lib/gallery";
+
+const { site, t, link } = locale(Astro.url);
 
 const pubs = await getPublications();
 const recent = pubs.slice(0, 5);
@@ -17,24 +19,24 @@ const photoStyle = photoTransform(photoRotation, graduationPhoto?.data.cropRight
 
 const themes = [
   {
-    title: "Earth structure & tectonics",
+    title: t("Earth structure & tectonics", "地球结构与构造"),
     href: "/research/#structure-tectonics",
-    body: "Imaging the crust and mantle to understand continental deformation, plate interactions, and magmatism.",
+    body: t("Imaging the crust and mantle to understand continental deformation, plate interactions, and magmatism.", "通过地壳和地幔成像研究大陆变形、板块相互作用与岩浆活动。"),
   },
   {
-    title: "Ambient noise & temporal changes",
+    title: t("Ambient noise & temporal changes", "背景噪声与地下介质时变"),
     href: "/research/#ambient-noise",
-    body: "Using seismic interferometry to study attenuation, stress sensitivity, and subsurface changes.",
+    body: t("Using seismic interferometry to study attenuation, stress sensitivity, and subsurface changes.", "利用地震干涉法研究地震波衰减、应力敏感性和地下介质变化。"),
   },
   {
-    title: "Earthquakes & fault systems",
+    title: t("Earthquakes & fault systems", "地震与断层系统"),
     href: "/research/#earthquakes",
-    body: "Investigating how fault geometry and deep structure influence earthquakes and aftershocks.",
+    body: t("Investigating how fault geometry and deep structure influence earthquakes and aftershocks.", "探究断层几何形态和深部结构如何影响地震发生与余震分布。"),
   },
   {
-    title: "Inversion & machine learning",
+    title: t("Inversion & machine learning", "反演与机器学习"),
     href: "/research/#joint-inversion",
-    body: "Combining receiver functions, surface waves, gravity, and learning-based methods for geophysical imaging.",
+    body: t("Combining receiver functions, surface waves, gravity, and learning-based methods for geophysical imaging.", "结合接收函数、面波、重力观测与机器学习方法开展地球物理成像。"),
   },
 ];
 ---
@@ -45,9 +47,9 @@ const themes = [
     <div class="container-page py-16 sm:py-20">
       <div class="mx-auto max-w-3xl text-center">
         <p class="text-sm font-semibold tracking-wide text-accent-600 uppercase">
-          {site.institution} · {site.university}
+          {t(`${site.institution} · ${site.university}`, `${site.university} · ${site.institution}`)}
         </p>
-        <h1
+        <h1 lang="en" translate="no"
           class="mt-6 text-4xl leading-tight font-semibold text-slate-900 sm:mt-8 sm:text-5xl"
         >
           {site.name}
@@ -55,14 +57,14 @@ const themes = [
         <p class="mx-auto mt-6 max-w-2xl text-lg text-slate-600">{site.description}</p>
         <div class="mt-8 flex flex-wrap justify-center gap-3">
           <a
-            href="/research/"
+            href={link("/research/")}
             class="rounded-md bg-primary-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-800"
-            >Explore our research</a
+            >{t("Explore our research", "了解研究方向")}</a
           >
           <a
-            href="/people/"
+            href={link("/people/")}
             class="rounded-md border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50"
-            >Meet the team</a
+            >{t("Meet the team", "认识团队成员")}</a
           >
         </div>
       </div>
@@ -74,12 +76,12 @@ const themes = [
   <section class="border-t border-slate-200 bg-slate-50">
     <div class="container-page py-16">
       <div class="mb-3 h-0.5 w-10 rounded-full bg-accent-500"></div>
-      <h2 class="mb-8 font-serif text-2xl text-slate-900">Research areas</h2>
+      <h2 class="mb-8 font-serif text-2xl text-slate-900">{t("Research areas", "研究方向")}</h2>
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {
           themes.map((t) => (
             <a
-              href={t.href}
+              href={link(t.href)}
               class="lift-card group rounded-xl border border-slate-200 bg-white p-6 hover:border-primary-300 hover:bg-primary-50/40"
             >
               <h3 class="font-serif text-xl text-slate-900 group-hover:text-primary-700">
@@ -101,13 +103,13 @@ const themes = [
           <div class="mb-6 flex items-end justify-between gap-4">
             <div>
               <div class="mb-3 h-0.5 w-10 rounded-full bg-accent-500" />
-              <h2 class="font-serif text-2xl text-slate-900">Recent work</h2>
+              <h2 class="font-serif text-2xl text-slate-900">{t("Recent work", "近期成果")}</h2>
             </div>
             <a
-              href="/publications/"
+              href={link("/publications/")}
               class="group inline-flex shrink-0 items-center gap-1 text-sm font-medium text-primary-700 transition-colors hover:text-accent-600"
             >
-              All publications
+              {t("All publications", "全部论文")}
               <span
                 class="transition-transform group-hover:translate-x-0.5"
                 aria-hidden="true"
@@ -128,16 +130,15 @@ const themes = [
       <div class="grid items-center gap-10 lg:grid-cols-2">
         <div>
           <div class="mb-3 h-0.5 w-10 rounded-full bg-accent-500"></div>
-          <h2 class="font-serif text-2xl text-slate-900">Life &amp; News</h2>
+          <h2 class="font-serif text-2xl text-slate-900">{t("Life & News", "组内动态")}</h2>
           <p class="mt-4 max-w-prose text-slate-600">
-            Celebrating the graduation of our first cohort of graduate students
-            with Prof. Li in June 2024. Explore more moments from life in the lab.
+            {t("Celebrating the graduation of our first cohort of graduate students with Prof. Li in June 2024. Explore more moments from life in the lab.", "2024 年 6 月，课题组首届研究生毕业，大家与李江涛老师合影留念。这里还记录了我们的野外工作、学术交流与日常生活。")}
           </p>
           <a
-            href="/lab-life/"
+            href={link("/lab-life/")}
             class="group mt-6 inline-flex items-center gap-1 text-sm font-medium text-primary-700 transition-colors hover:text-accent-600"
           >
-            Explore Life &amp; News
+            {t("Explore Life & News", "查看更多动态")}
             <span
               class="transition-transform group-hover:translate-x-0.5"
               aria-hidden="true">&rarr;</span
@@ -145,12 +146,12 @@ const themes = [
           </a>
         </div>
         <a
-          href="/lab-life/"
+          href={link("/lab-life/")}
           class="group block overflow-hidden rounded-2xl border border-slate-200 shadow-sm"
         >
           <Image
             src={labPhoto}
-            alt="Graduation group photo with Prof. Li's first cohort of graduate students, June 2024"
+            alt={t("Graduation group photo with Prof. Li's first cohort of graduate students, June 2024", "2024 年 6 月，李江涛老师与首届毕业研究生合影")}
             widths={[600, 1000]}
             sizes="(min-width: 1024px) 45vw, 90vw"
             class="h-auto w-full transition duration-500 ease-out group-hover:opacity-95"

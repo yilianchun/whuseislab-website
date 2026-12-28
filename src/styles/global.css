@@ -99,3 +99,11 @@
   .lift-card { transition: none; }
   .lift-card:hover, .lift-card:focus-visible { transform: none; }
 }
+
+html:lang(zh-CN) {
+  --font-sans: "Inter Variable", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-serif: "Newsreader Variable", "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+  line-break: strict;
+}
+html:lang(zh-CN) main p { line-height: 1.85; }
+html:lang(zh-CN) :is(h1, h2, h3) { letter-spacing: normal; text-wrap: balance; }

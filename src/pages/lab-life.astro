@@ -1,8 +1,11 @@
 ---
+import { locale } from "../i18n";
 import { getCollection } from "astro:content";
 import BaseLayout from "../components/BaseLayout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import GalleryGrid from "../components/GalleryGrid.astro";
+
+const { t, link } = locale(Astro.url);
 
 const items = (await getCollection("gallery")).sort(
   (a, b) =>
@@ -11,13 +14,13 @@ const items = (await getCollection("gallery")).sort(
 ---
 
 <BaseLayout
-  title="Life & News"
-  description="News, events, and everyday life in the lab."
+  title={t("Life & News", "组内动态")}
+  description={t("News, events, and everyday life in the lab.", "课题组新闻、活动与日常生活。")}
 >
   <PageHeader
-    eyebrow="Beyond the bench"
-    title="Life & News"
-    lead="News, conferences, fieldwork, and everyday life in the lab."
+    eyebrow={t("Beyond the bench", "科研生活")}
+    title={t("Life & News", "组内动态")}
+    lead={t("News, conferences, fieldwork, and everyday life in the lab.", "记录课题组新闻、学术会议、野外工作和日常生活。")}
   />
   <div class="container-page pt-10 pb-12">
     {
@@ -30,15 +33,15 @@ const items = (await getCollection("gallery")).sort(
             <circle cx="8.5" cy="10" r="1.5" />
             <path stroke-linecap="round" stroke-linejoin="round" d="m4 17 4.5-4.5 3 3L15 12l5 5" />
           </svg>
-          <p class="mt-4 font-serif text-lg text-slate-900">Photos coming soon</p>
+          <p class="mt-4 font-serif text-lg text-slate-900">{t("Photos coming soon", "照片即将上线")}</p>
           <p class="mt-1 text-sm text-slate-600">
-            We're putting together snapshots of conferences, fieldwork, and everyday life in the lab.
+            {t("We're putting together snapshots of conferences, fieldwork, and everyday life in the lab.", "我们正在整理学术会议、野外工作和日常生活的照片。")}
           </p>
           <a
-            href="/people/"
+            href={link("/people/")}
             class="mt-5 text-sm font-medium text-primary-700 hover:text-accent-600"
           >
-            Meet the team &rarr;
+            {t("Meet the team", "认识团队成员")} &rarr;
           </a>
         </div>
       )

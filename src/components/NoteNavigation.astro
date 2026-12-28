@@ -1,5 +1,8 @@
 ---
+import { locale } from "../i18n";
 import type { MarkdownHeading } from "astro";
+
+const { lang, t } = locale(Astro.url);
 
 interface Props {
   enabled: boolean;
@@ -11,7 +14,7 @@ const { enabled, headings, parentHref } = Astro.props;
 const sections = headings.filter(({ depth }) => depth === 2 || depth === 3);
 ---
 
-{enabled ? <div lang="zh-CN" class="note-layout" data-note-navigation>
+{enabled ? <div lang={lang} class="note-layout" data-note-navigation>
   {sections.length > 1 && ["mobile", "desktop"].map((mode) => {
     const mobile = mode === "mobile";
     const Tag = mobile ? "details" : "aside";
@@ -19,15 +22,15 @@ const sections = headings.filter(({ depth }) => depth === 2 || depth === 3);
       <Tag class={mobile ? "rail-mobile" : "rail-desktop"} data-mobile-toc={mobile || undefined}>
         {mobile && (
           <summary>
-            <span>本文目录</span>
+            <span>{t("Contents", "本文目录")}</span>
             <span data-current-section />
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
               <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </summary>
         )}
-        <nav class="rail-navigation" aria-label="本文目录">
-          <p class="rail-title">本文目录</p>
+        <nav class="rail-navigation" aria-label={t("Contents", "本文目录")}>
+          <p class="rail-title">{t("Contents", "本文目录")}</p>
           <div class="rail-list" data-rail>
             <span class="rail-progress" aria-hidden="true" />
             <span class="rail-marker" aria-hidden="true" />
@@ -41,8 +44,8 @@ const sections = headings.filter(({ depth }) => depth === 2 || depth === 3);
   })}
   <slot />
   <div class="note-end">
-    <a class="note-end-back" href={parentHref}><span aria-hidden="true">←</span> 返回笔记目录</a>
-    <a class="note-end-top" href="#note-top">回到文首 <span aria-hidden="true">↑</span></a>
+    <a class="note-end-back" href={parentHref}><span aria-hidden="true">←</span> {t("Back to notes", "返回笔记目录")}</a>
+    <a class="note-end-top" href="#note-top">{t("Back to top", "回到文首")} <span aria-hidden="true">↑</span></a>
   </div>
 </div> : <slot />}
 

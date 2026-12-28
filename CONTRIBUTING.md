@@ -35,6 +35,15 @@ section: software
 
 `software` 归入软件与工具，`notes` 归入论文与会议笔记。不用填 `order`，网站会自动在对应栏目列出新文章。也可以在栏目正文中用 `[我的工具](/resources/my-tool/)` 指定链接位置。
 
+## 同步中英文内容
+
+- 成员的英文简介写在 `src/content/people/`，中文简介放在 `src/i18n/people/` 下的同名 Markdown 文件，仅写正文。两种语言共用姓名、头像、联系方式和论文匹配规则。
+- 论文保留正式发表的题名、署名和期刊名。相册标题和照片说明的译文维护在 `src/i18n/gallery.ts`。
+- 添加教程时，同时在 `src/i18n/resources/` 新建同名文件。文件头填写英文 `title`、英文 `description` 和中文 `titleZh`，下方写英文正文。分组、排序和下载信息只在原文件中维护。两版的章节层级和顺序保持一致，以便切换时定位到对应章节。站内链接都写原始路径，例如 `/resources/my-tool/`，构建时会给中文资料的页面链接添加前缀。
+- 通用文案使用 `locale(Astro.url)` 提供的 `t(英文, 中文)`，站内页面链接用 `link("/people/")`。新增独立页面时，在 `src/pages/zh/[...path].astro` 注册对应页面。成员和资料详情页由集合自动生成。
+
+运行 `npm run build`、`npm run astro -- check`、`node scripts/audit-site-quality.mjs --output site-audit.json` 和 `node scripts/check-gallery-viewer.mjs` 后，分别检查根目录和 `/zh/` 下的页面。不提交本地检查报告。
+
 ## 怎么提交
 
 可以在 GitHub 上直接编辑，或用 **Add file → Upload files** 上传文件，也可以请 AI 帮忙。网页改动可以附截图，脚本可以附运行结果。

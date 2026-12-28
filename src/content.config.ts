@@ -128,4 +128,9 @@ const resources = defineCollection({
   }),
 });
 
-export const collections = { people, publications, gallery, resources };
+const resourcesEn = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/i18n/resources" }),
+  schema: z.object({ title: z.string(), description: z.string(), titleZh: z.string() }),
+});
+
+export const collections = { people, publications, gallery, resources, resourcesEn };

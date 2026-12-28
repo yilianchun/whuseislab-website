@@ -40,10 +40,33 @@ const normalizedMain = ($) => {
 };
 for (const [route, { file, $ }] of docs) {
   const issues = [];
+  const zh = route.startsWith("/zh/");
+  const prefix = zh ? "/zh" : "";
+  const path = route.slice(prefix.length);
+  const missing = path === "/404.html" || path === "/404/";
+  const english = missing ? "/404.html" : path;
+  const chinese = missing ? "/zh/404/" : "/zh" + path;
+  const lang = zh ? "zh-CN" : "en";
   const check = (condition, issue) => { if (!condition) issues.push(issue); };
+  check($("html").attr("lang") === lang, "wrong document language");
+  for (const [code, href] of [["en", english], ["zh-CN", chinese]]) {
+    check(docs.has(href), "missing translation " + href);
+    check($(`a[data-language="${code}"]`).attr("href") === href, "wrong language switch " + code);
+    if (!missing) check($(`link[hreflang="${code}"]`).attr("href") === base + href, "wrong alternate " + code);
+  }
+  if (!missing) check($('link[hreflang="x-default"]').attr("href") === base + english, "wrong default");
   check($("main").length === 1, "main landmark count");
   check($("h1").length === 1, "h1 count");
   check(Boolean($("title").text().trim()), "missing title");
+  check($("header .brand-logo").text().trim() === "Li Lab", "incorrect lab wordmark");
+  check($('meta[property="og:site_name"]').attr("content") === "Li Lab of Seismology", "incorrect site name");
+  check($("footer p").first().text().trim() === "Li Lab of Seismology", "incorrect footer name");
+  if (path === "/") {
+    check($("h1").text().trim() === "Li Lab of Seismology", "incorrect homepage name");
+    check($("title").text() === "Li Lab of Seismology", "incorrect homepage title");
+  } else {
+    check($("title").text().endsWith(" · Li Lab"), "incorrect page title suffix");
+  }
   check(Boolean($('meta[name="description"]').attr("content")), "missing description");
   check(route === "/404.html" || $('link[rel="canonical"]').attr("href") === base + route, "canonical does not match route");
   const seen = new Set(), duplicates = new Set();
@@ -53,27 +76,42 @@ for (const [route, { file, $ }] of docs) {
     seen.add(id);
   });
   check(duplicates.size === 0, "duplicate IDs: " + [...duplicates].join(", "));
-  const navExpected = route === "/" ? "/" : "/" + route.split("/")[1] + "/";
-  const active = $('nav[aria-label="Primary"] a[aria-current="page"]');
-  check(route === "/404.html" ? active.length === 0 : active.length === 1 && active.attr("href") === navExpected, "incorrect active navigation");
+  const navExpected = prefix + (path === "/" ? "/" : "/" + path.split("/")[1] + "/");
+  const active = $('header nav[aria-label] a[aria-current="page"]');
+  check(missing ? active.length === 0 : active.length === 1 && active.attr("href") === navExpected, "incorrect active navigation");
   const back = $("main header a").first();
-  if (/^\/resources\/[^/]+\//.test(route)) {
+  if (/^\/resources\/[^/]+\//.test(path)) {
     const parent = back.attr("href");
-    check($("article[lang='zh-CN']").length === 1, "missing Chinese article language");
-    if (primary.has(route)) {
-      check(parent === "/resources/", "incorrect resource return parent");
+    check($(`article[lang="${lang}"]`).length === 1, "wrong article language");
+    const other = docs.get(zh ? english : chinese)?.$;
+    if (other) {
+      const anchors = JSON.parse($("article").attr("data-alternate-anchors") ?? "{}");
+      const headings = $("article :is(h2,h3,h4,h5,h6)[id]").toArray();
+      const targets = other("article :is(h2,h3,h4,h5,h6)[id]").toArray();
+      check(headings.length === targets.length && headings.every((node, i) =>
+        node.name === targets[i].name && anchors[$(node).attr("id")] === other(targets[i]).attr("id")
+      ), "missing or mismatched translated section");
+      const media = (doc) => doc("article img, .download-button").toArray()
+        .map((node) => doc(node).attr("src") ?? doc(node).attr("href"));
+      check(JSON.stringify(media($)) === JSON.stringify(media(other)), "different figures or downloads");
+    }
+    if (primary.has(path)) {
+      check(parent === prefix + "/resources/", "incorrect resource return parent");
     } else {
-      check(primary.has(parent), "missing or invalid resource section");
+      check(primary.has(parent?.slice(prefix.length)), "missing or invalid resource section");
       const index = docs.get(parent)?.$;
       check(index && index(`article a[href="${route}"]`).length > 0, "resource not linked from section");
     }
   }
-  if (/^\/people\/[^/]+\//.test(route)) check(back.attr("href") === "/people/", "incorrect member return parent");
+  if (/^\/people\/[^/]+\//.test(path)) check(back.attr("href") === prefix + "/people/", "incorrect member return parent");
   $("a[href]").each((_, element) => {
     const a = $(element), href = a.attr("href");
     const url = new URL(href, base + route);
     if (url.origin === base) {
       const path = decodeURIComponent(url.pathname);
+      if (docs.has(path) && !a.is("[data-language]")) {
+        check(path.startsWith("/zh/") === zh, "link changed language: " + href);
+      }
       if (!/\.[^/]+$/.test(path)) check(path.endsWith("/"), "page link needs trailing slash: " + href);
       const target = /\.[^/]+$/.test(path) ? join(dist, path) : join(dist, path, "index.html");
       check(existsSync(target), "missing internal target: " + href);

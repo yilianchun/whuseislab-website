@@ -1,9 +1,14 @@
 ---
+import { locale } from "../../i18n";
 import { getCollection, render } from "astro:content";
+import { resourceText } from "../../i18n/resources";
 import BaseLayout from "../../components/BaseLayout.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import ResourceDownloads from "../../components/ResourceDownloads.astro";
 import NoteNavigation from "../../components/NoteNavigation.astro";
+
+const { t, zh, link } = locale(Astro.url);
+const text = await resourceText(zh);
 
 export async function getStaticPaths() {
   const resources = await getCollection("resources");
@@ -26,18 +31,21 @@ export async function getStaticPaths() {
 }
 
 const { resource, parent, additions } = Astro.props;
-const titleLang = /[\u4e00-\u9fff]/u.test(resource.data.title) ? "zh-CN" : "en";
-const { Content, headings } = await render(resource);
+const { title, description, entry, alternate, lang } = text(resource);
+const { Content, headings } = await render(entry);
+const otherHeadings = alternate ? (await render(alternate)).headings : [];
+const anchors = Object.fromEntries(headings.map((h, i) => [h.slug, otherHeadings[i]?.slug]));
+const parentHref = link(parent ? `/resources/${parent.id}/` : "/resources/");
 const isNote = resource.data.section === "notes" && resource.data.order === 0;
 ---
 
-<BaseLayout title={resource.data.title} description={resource.data.description}>
-  <PageHeader eyebrow="Resources" titleLang={titleLang} leadLang="zh-CN" title={resource.data.title} lead={resource.data.order > 0 ? undefined : resource.data.description} anchorId={isNote ? "note-top" : undefined} compact>
-    <a slot="before-eyebrow" href={parent ? `/resources/${parent.id}/` : "/resources/"} class="mb-5 inline-block text-sm text-primary-700 hover:underline">← {parent ? parent.data.title : "All resources"}</a>
+<BaseLayout title={title} description={description}>
+  <PageHeader eyebrow={t("Resources", "学习资源")} titleLang={lang} leadLang={lang} title={title} lead={resource.data.order > 0 ? undefined : description} anchorId={isNote ? "note-top" : undefined} compact>
+    <a slot="before-eyebrow" href={parentHref} class="mb-5 inline-block text-sm text-primary-700 hover:underline">← {parent ? text(parent).title : t("All resources", "全部资源")}</a>
   </PageHeader>
   <div class="container-page pt-3.5 pb-12">
-    <NoteNavigation enabled={isNote} headings={headings} parentHref={parent ? `/resources/${parent.id}/` : "/resources/"}>
-    <article lang="zh-CN" class:list={[
+    <NoteNavigation enabled={isNote} headings={headings} parentHref={parentHref}>
+    <article lang={lang} data-alternate-anchors={JSON.stringify(anchors)} class:list={[
       "resource-body prose-content max-w-4xl text-base leading-relaxed text-slate-700",
       ["useful-websites", "software-tools", "paper-conference-notes", "journals"].includes(resource.id) && "website-directory",
       resource.id === "software-tools" && "software-directory",
@@ -46,18 +54,18 @@ const isNote = resource.data.section === "notes" && resource.data.order === 0;
       <Content />
       {additions.length > 0 && (
         <section>
-          <h2>更多资料</h2>
+          <h2>{t("More resources", "更多资料")}</h2>
           <ul>
             {additions.map((child) => (
-              <li><a href={`/resources/${child.id}/`}>{child.data.title}</a></li>
+              <li><a href={link(`/resources/${child.id}/`)}>{text(child).title}</a></li>
             ))}
           </ul>
         </section>
       )}
     </article>
     {resource.data.downloads.length > 0 && (
-      <section class="mt-10 max-w-4xl" aria-label="Download files">
-        {!["recommended-reading", "paper-conference-notes"].includes(resource.id) && <h2 class="mb-4 font-serif text-2xl text-slate-900">Downloads</h2>}
+      <section class="mt-10 max-w-4xl" aria-label={t("Download files", "下载文件")}>
+        {!["recommended-reading", "paper-conference-notes"].includes(resource.id) && <h2 class="mb-4 font-serif text-2xl text-slate-900">{t("Downloads", "资料下载")}</h2>}
         <ResourceDownloads files={resource.data.downloads} />
       </section>
     )}
@@ -93,6 +101,8 @@ const isNote = resource.data.section === "notes" && resource.data.order === 0;
   }
   .software-directory > :global(h2:first-child) { margin-top: 0.75rem; margin-bottom: 0.75rem; }
   .note-content :global(h2) { margin: 2.75rem 0 1rem; font-size: 1.75rem; font-weight: 700; line-height: 1.4; scroll-margin-top: 6rem; }
+  .note-content :global(details) { margin-block: 1rem; padding: 0.75rem 1rem; border: 1px solid #dce5ee; border-radius: 0.5rem; }
+  .note-content :global(summary) { cursor: pointer; color: var(--color-primary-700); font-weight: 600; }
   .note-content :global(strong) { font-weight: 650; color: var(--color-primary-900); }
   .note-content :global(.note-label) { padding: 0.1rem 0.35rem; border-radius: 0.2rem; background: var(--color-primary-50); color: var(--color-primary-700); }
   .note-content :global(li > p) { margin: 0.35rem 0; }

@@ -1,22 +1,25 @@
 ---
+import { locale } from "../../i18n";
 import BaseLayout from "../../components/BaseLayout.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import PersonGroup from "../../components/PersonGroup.astro";
 import { getGroupedPeople } from "../../lib/content";
 
+const { site, t, roleLabel } = locale(Astro.url);
+
 const groups = await getGroupedPeople();
 ---
 
 <BaseLayout
-  title="People"
-  description="Faculty, PhD students, master's students, and alumni of Li Lab of Seismology."
+  title={t("People", "团队成员")}
+  description={t("Faculty, PhD students, master's students, and alumni of Li Lab of Seismology.", `${site.name} 的教师、博士生、硕士生和历届成员。`)}
 >
   <PageHeader
-    eyebrow="The team"
-    title="People"
-    lead="Meet our principal investigator, PhD students, master's students, and alumni."
+    eyebrow={t("The team", "课题组")}
+    title={t("People", "团队成员")}
+    lead={t("Meet our principal investigator, PhD students, master's students, and alumni.", "认识课题组负责人、在读博士生和硕士生，以及历届成员。")}
   />
   <div class="container-page pt-10 pb-12">
-    {groups.map((g) => <PersonGroup title={g.group} people={g.people} />)}
+    {groups.map((g) => <PersonGroup title={roleLabel(g.group)} people={g.people} />)}
   </div>
 </BaseLayout>

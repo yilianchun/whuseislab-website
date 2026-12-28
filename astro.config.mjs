@@ -13,9 +13,16 @@ const sizes = JSON.parse(readFileSync(new URL("./src/data/resource-image-sizes.j
 function resourceImages() {
   /** @param {import('hast').Root} tree @param {import('vfile').VFile} file */
   return (tree, file) => {
-    if (!file.path?.match(/[/\\]content[/\\]resources[/\\]/)) return;
+    if (!file.path?.match(/[/\\](?:content|i18n)[/\\]resources[/\\]/)) return;
+    const chinese = /[/\\]content[/\\]resources[/\\]/.test(file.path);
     /** @param {import('hast').Root | import('hast').RootContent} node */
     const walk = (node) => {
+      if (chinese && node.type === 'element' && node.tagName === 'a') {
+        const href = String(node.properties.href);
+        if (/^\/(?!\/|zh\/)/.test(href) && !href.split(/[?#]/)[0].includes('.')) {
+          node.properties.href = '/zh' + href;
+        }
+      }
       if (node.type === 'element' && node.tagName === 'img') {
         node.properties.loading = 'lazy';
         node.properties.decoding = 'async';

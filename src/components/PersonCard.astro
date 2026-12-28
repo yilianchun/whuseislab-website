@@ -1,17 +1,23 @@
 ---
+import { locale } from "../i18n";
 import Headshot from "./Headshot.astro";
 import type { Person } from "../lib/content";
+
+const { t, zh, link, roleLabel } = locale(Astro.url);
 
 interface Props {
   person: Person;
 }
 const { person } = Astro.props;
-const { name, nameZh, role, title, headshot, links } = person.data;
+const { nameZh, headshot, links } = person.data;
+const name = zh && nameZh ? nameZh : person.data.name;
+const role = roleLabel(person.data.role);
+const title = person.data.title && roleLabel(person.data.title);
 const researchgateLabel = links.researchgate?.includes("/scientific-contributions/")
-  ? "ResearchGate publication record"
-  : "ResearchGate profile";
+  ? t("ResearchGate publication record", "ResearchGate 论文记录")
+  : t("ResearchGate profile", "ResearchGate 主页");
 
-const initials = name
+const initials = person.data.name
   .split(",")[0]
   .split(/\s+/)
   .map((t) => t[0])
@@ -38,7 +44,7 @@ const badges = [
 ---
 
 <div class="text-center">
-  <a href={`/people/${person.id}/`} class="person-card group block">
+  <a href={link(`/people/${person.id}/`)} class="person-card group block">
     <div
       class="mx-auto h-32 w-32 overflow-hidden rounded-full ring-1 ring-slate-200 transition duration-300 group-hover:shadow-md group-hover:ring-2 group-hover:ring-primary-300"
     >
@@ -63,8 +69,8 @@ const badges = [
     >
       {name}
       {nameZh && (
-        <span lang="zh-Hans" class="mb-0.75 block font-sans text-sm leading-[22px] font-medium tracking-wide">
-          {nameZh}
+        <span lang={t("zh-CN", "en")} class="mb-0.75 block font-sans text-sm leading-[22px] font-medium tracking-wide">
+          {zh ? person.data.name : nameZh}
         </span>
       )}
     </h3>
@@ -80,7 +86,7 @@ const badges = [
             target="_blank"
             rel="noopener noreferrer"
             title={b.label}
-            aria-label={`${name} on ${b.label}`}
+            aria-label={t(`${name} on ${b.label}`, `${name} 的 ${b.label} 主页`)}
             class="text-slate-300 transition-colors hover:[color:var(--c)]"
             style={`--c:${b.color}`}
           >

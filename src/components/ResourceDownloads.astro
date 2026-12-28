@@ -1,4 +1,7 @@
 ---
+import { locale } from "../i18n";
+
+const { t } = locale(Astro.url);
 interface Props {
   files: { name: string; bytes: number; url?: string | null }[];
 }
@@ -19,11 +22,11 @@ const format = (name: string) => name.split(".").pop()?.toUpperCase() ?? "FILE";
         <p class="mt-1 text-xs text-slate-500">{format(file.name)} · {size(file.bytes)}</p>
       </div>
       {file.url ? (
-        <a href={file.url} download={file.name} aria-label={"Download " + file.name} class="download-button shrink-0 rounded-md bg-primary-700 px-3 py-2 text-xs font-semibold text-white hover:bg-primary-800">
-          Download <span aria-hidden="true">↓</span>
+        <a href={file.url} download={file.name} aria-label={t("Download ", "下载 ") + file.name} class="download-button shrink-0 rounded-md bg-primary-700 px-3 py-2 text-xs font-semibold text-white hover:bg-primary-800">
+          {t("Download", "下载")} <span aria-hidden="true">↓</span>
         </a>
       ) : (
-        <span class="shrink-0 text-xs text-slate-500">Coming soon</span>
+        <span class="shrink-0 text-xs text-slate-500">{t("Coming soon", "即将上线")}</span>
       )}
     </li>
   ))}
