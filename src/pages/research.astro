@@ -10,7 +10,7 @@ const { link, t, zh } = locale(Astro.url);
 
 // Data-driven: papers group by their `areas` tags. Each area shows its most
 // recent few with a link to the full, area-filtered Publications list.
-const groups = await getResearchGroups(4);
+const groups = await getResearchGroups(5);
 ---
 
 <BaseLayout
@@ -20,30 +20,28 @@ const groups = await getResearchGroups(4);
   <PageHeader
     eyebrow={t("What we do", "科研工作")}
     title={t("Research", "研究方向")}
-    lead={t("We investigate Earth's structure and evolution, fault systems, and changes in the subsurface through seismic observations and geophysical inversion. Explore our work by topic or by approach.", "我们结合地震观测与地球物理反演，研究地球结构与演化、断层系统和地下介质的变化。可按研究主题或方法浏览相关成果。")}
+    lead={t("We investigate Earth's structure and evolution, fault systems, and changes in the subsurface through seismic observations and geophysical inversion. Papers may appear under multiple topics and methods.", "我们结合地震观测与地球物理反演，研究地球结构与演化、断层系统和地下介质的变化。同一篇论文可归入多个研究主题和方法。")}
   />
   <div class="container-page space-y-16 pt-10 pb-12">
     {
       groups.map((group) => (
         <section>
           <div class="mb-3 h-1 w-12 rounded-full bg-accent-500"></div>
-          <h2 class="font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">{t(group.title, group.title === "Research topics" ? "研究主题" : "研究方法")}</h2>
+          <h2 class="font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">{t(group.title, group.key === "topic" ? "研究主题" : "研究方法")}</h2>
           <div class="mt-8 space-y-12">
             {group.areas.map((area) => (
               <div id={area.slug} class="scroll-mt-24" data-research-reveal>
                 <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <h3 class="font-serif text-2xl font-semibold text-slate-900">{t(area.label, areasZh[area.slug])}</h3>
-                  {area.total > area.pubs.length && (
-                    <a
-                      href={link(`/publications/#${area.slug}`)}
-                      class="group inline-flex shrink-0 items-center gap-1 text-sm font-medium text-primary-700 transition-colors hover:text-accent-600"
-                    >
-                      {zh ? `全部 ${area.total} 篇` : `All ${area.total}`}
-                      <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">
-                        &rarr;
-                      </span>
-                    </a>
-                  )}
+                  <a
+                    href={link(`/publications/#${area.slug}`)}
+                    class="group inline-flex shrink-0 items-center gap-1 text-sm font-medium text-primary-700 transition-colors hover:text-accent-600"
+                  >
+                    {zh ? `查看全部 ${area.total} 篇` : `View all ${area.total} papers`}
+                    <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">
+                      &rarr;
+                    </span>
+                  </a>
                 </div>
                 <p class="mt-2 max-w-3xl text-slate-600">{t(area.blurb, blurbsZh[area.slug] ?? area.blurb)}</p>
                 <div class="mt-4">

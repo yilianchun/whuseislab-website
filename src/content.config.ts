@@ -75,10 +75,12 @@ const publications = defineCollection({
       .array(
         z.enum([
           "structure-tectonics",
+          "temporal-changes",
           "ambient-noise",
           "earthquakes",
           "polar-planetary",
           "joint-inversion",
+          "gravity-magnetics",
           "receiver-functions",
           "machine-learning",
           "review",

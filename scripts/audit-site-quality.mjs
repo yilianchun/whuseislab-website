@@ -140,6 +140,15 @@ for (const [route, { file, $ }] of docs) {
     const input = $(element);
     check(Boolean(input.attr("aria-label") || input.attr("aria-labelledby") || $('label[for="' + input.attr("id") + '"]').length), "input missing persistent accessible label: " + input.attr("id"));
   });
+  $("[data-pub]").each((_, element) => {
+    const paper = $(element);
+    const title = paper.find("p").first();
+    const url = title.find("a").attr("href");
+    const doi = paper.find('a[href^="https://doi.org/"]').last().attr("href");
+    check(Boolean(url && /^https?:\/\//.test(url) && (!doi || url === doi)), "missing or mismatched publication link: " + title.text().trim());
+    const section = paper.closest("[data-research-reveal]").attr("id");
+    if (section) check(paper.attr("data-areas")?.split(" ").includes(section), "paper outside its area: " + section);
+  });
   $("button[data-filter], button[data-area], button[data-sort]").each((_, element) => {
     check(["true", "false"].includes($(element).attr("aria-pressed")), "filter or sort control missing pressed state");
   });

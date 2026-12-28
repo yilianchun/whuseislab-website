@@ -8,41 +8,49 @@ export type Publication = CollectionEntry<"publications">;
 //
 export type AreaSlug =
   | "structure-tectonics"
+  | "temporal-changes"
   | "ambient-noise"
   | "earthquakes"
   | "polar-planetary"
   | "joint-inversion"
+  | "gravity-magnetics"
   | "receiver-functions"
   | "machine-learning"
   | "review"
   | "letter";
 
 export const AREA_LABELS: Record<AreaSlug, string> = {
-  "structure-tectonics": "Earth structure & tectonics",
-  "ambient-noise": "Ambient noise & temporal changes",
+  "structure-tectonics": "Crust, mantle & tectonics",
+  "temporal-changes": "Subsurface changes & deformation",
+  "ambient-noise": "Ambient noise interferometry",
+  "gravity-magnetics": "Gravity & magnetic methods",
   earthquakes: "Earthquakes & fault systems",
   "polar-planetary": "Polar & planetary geophysics",
-  "joint-inversion": "Tomography & joint inversion",
-  "receiver-functions": "Receiver functions & crustal anisotropy",
-  "machine-learning": "Machine learning in seismology",
+  "joint-inversion": "Tomography & inversion",
+  "receiver-functions": "Receiver functions",
+  "machine-learning": "Machine learning",
   review: "Review",
   letter: "Letter / commentary",
 };
 
 // Research-page sections, grouped (topics vs. approaches), with blurbs.
-export const RESEARCH_GROUPS: { title: string; areas: { slug: AreaSlug; blurb: string }[] }[] = [
+export const RESEARCH_GROUPS: { key: "topic" | "method"; title: string; areas: { slug: AreaSlug; blurb: string }[] }[] = [
   {
+    key: "topic",
     title: "Research topics",
     areas: [
       { slug: "structure-tectonics", blurb: "We image the crust, upper mantle, and lithosphere to investigate continental deformation, magmatism, and plate interactions. Studies of Tibet and East Asia examine lithospheric tearing, crustal partial melting, anisotropy, and the growth of mountain belts." },
-      { slug: "ambient-noise", blurb: "Ambient seismic noise provides a continuous probe of the subsurface. We develop interferometric methods to retrieve velocity and attenuation, and investigate how stress, hydrology, and environmental processes influence temporal changes in seismic waves." },
+      { slug: "temporal-changes", blurb: "How do water storage and stress changes affect seismic velocities and ground deformation over months to years? We track seasonal velocity changes in the Sichuan Basin and the response to water level changes at the Xinfengjiang Reservoir, and use geodetic observations to study deformation associated with water storage and tectonic loading." },
       { slug: "earthquakes", blurb: "We combine seismic imaging and earthquake observations to study fault geometry, aftershock distributions, and the structures that influence earthquake occurrence. Recent work addresses the Gorkha earthquake and fault reactivation in southeastern Tibet." },
       { slug: "polar-planetary", blurb: "Collaborative studies extend geophysical observations to Antarctica and the Moon. Recent applications include imaging firn with cultural seismic noise, studying ice-shelf rift propagation, and inverting lunar gravity anomalies." },
     ],
   },
   {
+    key: "method",
     title: "Approaches",
     areas: [
+      { slug: "ambient-noise", blurb: "We cross-correlate continuous seismic records to extract waves travelling between stations. Their travel times and amplitudes reveal subsurface structure and attenuation. Repeated measurements let us track changes in wave speed." },
+      { slug: "gravity-magnetics", blurb: "We use satellite gravity measurements to estimate changes in water storage and combine gravity and surface waves to image the crust. We also develop methods to locate source boundaries in gravity and magnetic data." },
       { slug: "joint-inversion", blurb: "We combine surface-wave dispersion, receiver functions, P-wave velocity constraints, and gravity observations to improve structural models. Joint inversion connects complementary measurements to the physical properties of Earth's interior." },
       { slug: "receiver-functions", blurb: "Receiver functions resolve major crustal interfaces and seismic properties. Our work includes the H–κ–c method, which corrects harmonic variations before estimating crustal thickness and Vp/Vs, and its applications to anisotropy and dense-array imaging." },
       { slug: "machine-learning", blurb: "We develop and apply learning-based methods for seismic inversion and earthquake analysis, including HkNet estimates of crustal thickness and Vp/Vs, joint inversion of receiver functions and surface waves, and aftershock studies." },
@@ -50,16 +58,11 @@ export const RESEARCH_GROUPS: { title: string; areas: { slug: AreaSlug; blurb: s
   },
 ];
 
-// Publications filter chips, grouped (slugs reference AREA_LABELS).
-export const FILTER_GROUPS: { title: string; slugs: AreaSlug[] }[] = [
-  { title: "Topic", slugs: ["structure-tectonics", "ambient-noise", "earthquakes", "polar-planetary"] },
-  { title: "Approach", slugs: ["joint-inversion", "receiver-functions", "machine-learning"] },
-];
-
 /** Research-page groups → each area with its most-recent pubs (capped) + total count. */
 export async function getResearchGroups(limit = 4) {
   const pubs = await getPublications();
   return RESEARCH_GROUPS.map((g) => ({
+    key: g.key,
     title: g.title,
     areas: g.areas
       .map((a) => {

@@ -9,5 +9,5 @@ url: "https://doi.org/10.1029/2026gl126838"
 scholarUrl: "https://scholar.google.com.hk/citations?view_op=view_citation&hl=zh-CN&user=VU1TBwsAAAAJ&pagesize=100&citation_for_view=VU1TBwsAAAAJ:BJbdYPG6LGMC"
 piFirstOrSenior: false
 openAccess: true
-areas: ["structure-tectonics","ambient-noise"]
+areas: ["earthquakes","ambient-noise"]
 ---

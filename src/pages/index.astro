@@ -1,9 +1,9 @@
 ---
-import { locale } from "../i18n";
+import { locale, areasZh } from "../i18n";
 import { Image } from "astro:assets";
 import { getEntry } from "astro:content";
 import BaseLayout from "../components/BaseLayout.astro";
-import { getPublications } from "../lib/content";
+import { getPublications, AREA_LABELS } from "../lib/content";
 import PubList from "../components/PubList.astro";
 import PipelineHero from "../components/PipelineHero.astro";
 import labPhoto from "../assets/gallery/graduation-2024-06.webp";
@@ -19,26 +19,22 @@ const photoStyle = photoTransform(photoRotation, graduationPhoto?.data.cropRight
 
 const themes = [
   {
-    title: t("Earth structure & tectonics", "地球结构与构造"),
-    href: "/research/#structure-tectonics",
+    slug: "structure-tectonics",
     body: t("Imaging the crust and mantle to understand continental deformation, plate interactions, and magmatism.", "通过地壳和地幔成像研究大陆变形、板块相互作用与岩浆活动。"),
   },
   {
-    title: t("Ambient noise & temporal changes", "背景噪声与地下介质时变"),
-    href: "/research/#ambient-noise",
-    body: t("Using seismic interferometry to study attenuation, stress sensitivity, and subsurface changes.", "利用地震干涉法研究地震波衰减、应力敏感性和地下介质变化。"),
+    slug: "temporal-changes",
+    body: t("Tracking how hydrology and stress affect seismic velocities and ground deformation.", "研究水文过程与应力变化如何影响地震波速和地表形变。"),
   },
   {
-    title: t("Earthquakes & fault systems", "地震与断层系统"),
-    href: "/research/#earthquakes",
+    slug: "earthquakes",
     body: t("Investigating how fault geometry and deep structure influence earthquakes and aftershocks.", "探究断层几何形态和深部结构如何影响地震发生与余震分布。"),
   },
   {
-    title: t("Inversion & machine learning", "反演与机器学习"),
-    href: "/research/#joint-inversion",
-    body: t("Combining receiver functions, surface waves, gravity, and learning-based methods for geophysical imaging.", "结合接收函数、面波、重力观测与机器学习方法开展地球物理成像。"),
+    slug: "polar-planetary",
+    body: t("Imaging Antarctic firn, tracking ice-shelf rifts and exploring the Moon’s interior with gravity data.", "研究南极粒雪层结构和冰架裂隙扩展，利用重力数据探索月球内部结构。"),
   },
-];
+] as const;
 ---
 
 <BaseLayout>
@@ -79,15 +75,15 @@ const themes = [
       <h2 class="mb-8 font-serif text-2xl text-slate-900">{t("Research areas", "研究方向")}</h2>
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {
-          themes.map((t) => (
+          themes.map((theme) => (
             <a
-              href={link(t.href)}
+              href={link(`/research/#${theme.slug}`)}
               class="lift-card group rounded-xl border border-slate-200 bg-white p-6 hover:border-primary-300 hover:bg-primary-50/40"
             >
               <h3 class="font-serif text-xl text-slate-900 group-hover:text-primary-700">
-                {t.title}
+                {t(AREA_LABELS[theme.slug], areasZh[theme.slug])}
               </h3>
-              <p class="mt-2 text-sm text-slate-600">{t.body}</p>
+              <p class="mt-2 text-sm text-slate-600">{theme.body}</p>
             </a>
           ))
         }

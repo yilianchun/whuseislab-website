@@ -16,13 +16,15 @@ const roles: Record<string, string> = {
 };
 
 export const areasZh: Record<AreaSlug, string> = {
-  "structure-tectonics": "地球结构与构造",
-  "ambient-noise": "背景噪声与地下介质时变",
+  "structure-tectonics": "地壳地幔结构与构造",
+  "temporal-changes": "地下介质时变与形变",
+  "ambient-noise": "背景噪声干涉",
+  "gravity-magnetics": "重力与磁法",
   earthquakes: "地震与断层系统",
   "polar-planetary": "极地与行星地球物理",
-  "joint-inversion": "层析成像与联合反演",
-  "receiver-functions": "接收函数与地壳各向异性",
-  "machine-learning": "机器学习在地震学中的应用",
+  "joint-inversion": "层析成像与反演",
+  "receiver-functions": "接收函数",
+  "machine-learning": "机器学习",
   review: "综述", letter: "短文与评论",
 };
 
