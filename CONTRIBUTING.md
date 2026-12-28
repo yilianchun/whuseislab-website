@@ -13,6 +13,14 @@
 | 分享教程或工具 | 在[学习资源](src/content/resources)中补充说明和链接。 |
 | 改进网站功能 | 页面在 [src/pages](src/pages)，通用组件在 [src/components](src/components)，样式在 [src/styles](src/styles)。 |
 
+## 给论文分类
+
+在论文的 `areas` 数组中分别标注研究主题和实际使用的方法。根据研究问题选主题，跨主题论文可多选，纯方法论文可以只填方法。研究方向页和论文筛选共用[同一份分组](src/lib/content.ts)。
+
+- 主题包括地壳地幔结构与构造 `structure-tectonics`、地下介质时变与形变 `temporal-changes`、地震与断层系统 `earthquakes`、极地与行星地球物理 `polar-planetary`。
+- 方法包括背景噪声干涉 `ambient-noise`、重力与磁法 `gravity-magnetics`、层析成像与反演 `joint-inversion`、接收函数 `receiver-functions`、机器学习 `machine-learning`。
+- 例如，新丰江水库波速变化填 `areas: ["temporal-changes","ambient-noise"]`。仅利用噪声进行静态结构成像的论文不加 `temporal-changes`。切换语言时保留筛选，可分享 `/publications/#temporal-changes+ambient-noise` 这样的组合链接。
+
 ## 分享科研代码
 
 小脚本可以上传到 [public/resources](public/resources)，再在相关教程中加上下载链接。例如，仓库中的 [example.sbatch](public/resources/example.sbatch) 在网页上的地址是 `/resources/example.sbatch`。在教程里说明脚本用途、运行环境和一条示例命令。

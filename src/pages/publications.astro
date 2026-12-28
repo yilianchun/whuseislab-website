@@ -3,7 +3,7 @@ import { locale, areasZh } from "../i18n";
 import BaseLayout from "../components/BaseLayout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import PubList from "../components/PubList.astro";
-import { getPublications, getAreaCounts, AREA_LABELS, FILTER_GROUPS } from "../lib/content";
+import { getPublications, getAreaCounts, AREA_LABELS, RESEARCH_GROUPS } from "../lib/content";
 import snapshot from "../content/publications/snapshot.json";
 
 const { t } = locale(Astro.url);
@@ -14,7 +14,6 @@ const snapshotDate = new Intl.DateTimeFormat(t("en-US", "zh-CN"), {
 
 const pubs = await getPublications();
 const areaCounts = await getAreaCounts();
-const areaChips = FILTER_GROUPS.flatMap((g) => g.slugs);
 const hasCitations = pubs.some((p) => typeof p.data.citations === "number");
 
 const chip =
@@ -63,18 +62,24 @@ const filters = [
           }
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="mr-1 text-xs font-semibold tracking-wide text-slate-500 uppercase">{t("Area", "研究方向")}</span>
-        <button class={chip} data-area="all" data-active aria-pressed="true">{t("All areas", "全部方向")}</button>
-        {
-          areaChips.map((slug) => (
-            <button class={chip} data-area={slug} aria-pressed="false">
-              {t(AREA_LABELS[slug], areasZh[slug])}{" "}
-              <span class="opacity-70">({areaCounts[slug] ?? 0})</span>
-            </button>
-          ))
-        }
-        </div>
+        {RESEARCH_GROUPS.map(({ key, areas }) => {
+          const topic = key === "topic";
+          const label = topic ? t("Topic", "研究主题") : t("Method", "研究方法");
+          return (
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label={label} data-dimension={key}>
+              <span class="mr-1 text-xs font-semibold tracking-wide text-slate-500 uppercase">{label}</span>
+              <button class={chip} data-area="all" data-active aria-pressed="true">
+                {topic ? t("All topics", "全部主题") : t("All methods", "全部方法")}
+              </button>
+              {areas.filter(({ slug }) => areaCounts[slug]).map(({ slug }) => (
+                <button class={chip} data-area={slug} aria-pressed="false">
+                  {t(AREA_LABELS[slug], areasZh[slug])}{" "}
+                  <span class="opacity-70" data-area-count>({areaCounts[slug]})</span>
+                </button>
+              ))}
+            </div>
+          );
+        })}
       </div>
 
       <div class="flex flex-wrap items-center gap-3">
@@ -127,7 +132,11 @@ const filters = [
     });
 
     const filterBtns = [...document.querySelectorAll<HTMLElement>("[data-filter]")];
-    const areaBtns = [...document.querySelectorAll<HTMLElement>("[data-area]")];
+    const dimensions = [...document.querySelectorAll("[data-dimension]")].map((row) => ({
+      buttons: [...row.querySelectorAll<HTMLElement>("[data-area]")],
+      selected: "all",
+    }));
+    const tags = items.map((li) => (li.dataset.areas ?? "").split(" "));
     const sortBtns = [...document.querySelectorAll<HTMLElement>("[data-sort]")];
 
     // role filter key -> the li dataset flag it tests ("all" tests nothing)
@@ -138,7 +147,6 @@ const filters = [
       openaccess: "openaccess",
     };
     let filter = "all";
-    let area = "all";
     let sort = "date";
 
     const num = (li: HTMLElement, k: string) => Number(li.dataset[k] ?? 0);
@@ -165,15 +173,32 @@ const filters = [
     function applyFilter() {
       const q = (search?.value ?? "").trim().toLowerCase();
       let n = 0;
-      for (const li of items) {
+      const counts = new Map<string, number>();
+      for (const [i, li] of items.entries()) {
         const okFilter = filter === "all" || li.dataset[FLAG[filter]] === "true";
-        const okArea = area === "all" || (li.dataset.areas ?? "").split(" ").includes(area);
+        const matches = dimensions.map(({ selected }) => selected === "all" || tags[i].includes(selected));
         const okSearch = /^\d{4}$/.test(q)
           ? li.dataset.year === q
           : (li.dataset.search ?? "").includes(q);
-        const show = okFilter && okArea && okSearch;
+        // Show how many results each choice would yield with the other filters in effect.
+        if (okFilter && okSearch) {
+          dimensions.forEach(({ buttons }, index) => {
+            if (!matches.every((match, j) => j === index || match)) return;
+            for (const button of buttons) {
+              const slug = button.dataset.area!;
+              if (tags[i].includes(slug)) counts.set(slug, (counts.get(slug) ?? 0) + 1);
+            }
+          });
+        }
+        const show = okFilter && matches.every(Boolean) && okSearch;
         li.hidden = !show;
         if (show) n++;
+      }
+      for (const { buttons } of dimensions) {
+        for (const button of buttons) {
+          const span = button.querySelector("[data-area-count]");
+          if (span) span.textContent = `(${counts.get(button.dataset.area!) ?? 0})`;
+        }
       }
       if (countEl) countEl.textContent = document.documentElement.lang === "zh-CN"
         ? `显示 ${n} 篇，共 ${items.length} 篇` : `${n} of ${items.length}`;
@@ -194,14 +219,18 @@ const filters = [
         setActive(filterBtns, b);
         applyFilter();
       });
-    for (const b of areaBtns)
-      b.addEventListener("click", () => {
-        area = b.dataset.area ?? "all";
-        setActive(areaBtns, b);
-        const hash = area === "all" ? "" : "#" + encodeURIComponent(area);
-        history.replaceState(history.state, "", location.pathname + location.search + hash);
-        applyFilter();
-      });
+    for (const row of dimensions) {
+      for (const b of row.buttons) {
+        b.addEventListener("click", () => {
+          row.selected = b.dataset.area!;
+          setActive(row.buttons, b);
+          const url = new URL(location.href);
+          url.hash = dimensions.map((dim) => dim.selected).filter((slug) => slug !== "all").join("+");
+          history.replaceState(history.state, "", url);
+          applyFilter();
+        });
+      }
+    }
     for (const b of sortBtns)
       b.addEventListener("click", () => {
         sort = b.dataset.sort ?? "date";
@@ -212,14 +241,14 @@ const filters = [
 
     // Keep the area filter aligned with incoming links and browser history.
     function readAreaHash() {
-      const hash = location.hash.slice(1);
-      const btn = areaBtns.find((b) => b.dataset.area === hash)
-        ?? areaBtns.find((b) => b.dataset.area === "all");
-      if (btn) {
-        area = btn.dataset.area ?? "all";
-        setActive(areaBtns, btn);
+      // Keep single-tag links valid, e.g. #ambient-noise, alongside #topic+method.
+      const slugs = location.hash.slice(1).split("+");
+      for (const row of dimensions) {
+        const active = row.buttons.find((b) => slugs.includes(b.dataset.area!)) ?? row.buttons[0];
+        row.selected = active.dataset.area!;
+        setActive(row.buttons, active);
       }
-      if (area !== "all") {
+      if (dimensions.some((row) => row.selected !== "all")) {
         filtersPanel?.classList.remove("hidden"); // reveal on mobile so the active chip shows
         filtersToggle?.setAttribute("aria-expanded", "true");
       }

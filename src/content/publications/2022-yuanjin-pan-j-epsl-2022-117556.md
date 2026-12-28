@@ -10,5 +10,5 @@ scholarUrl: "https://scholar.google.com.hk/citations?view_op=view_citation&hl=zh
 citations: 34
 piFirstOrSenior: false
 openAccess: false
-areas: ["structure-tectonics"]
+areas: ["temporal-changes","gravity-magnetics"]
 ---
