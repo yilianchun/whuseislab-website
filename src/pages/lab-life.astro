@@ -1,4 +1,5 @@
 ---
+import NavArrow from "../components/NavArrow.astro";
 import { locale } from "../i18n";
 import { getCollection } from "astro:content";
 import BaseLayout from "../components/BaseLayout.astro";
@@ -39,9 +40,9 @@ const items = (await getCollection("gallery")).sort(
           </p>
           <a
             href={link("/people/")}
-            class="mt-5 text-sm font-medium text-primary-700 hover:text-accent-600"
+            class="group mt-5 inline-flex items-center gap-2 text-sm font-medium text-primary-700 hover:text-accent-600"
           >
-            {t("Meet the team", "认识团队成员")} &rarr;
+            {t("Meet the team", "认识团队成员")} <NavArrow />
           </a>
         </div>
       )

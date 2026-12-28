@@ -1,4 +1,5 @@
 ---
+import NavArrow from "../components/NavArrow.astro";
 import { locale, areasZh } from "../i18n";
 import { blurbsZh } from "../i18n/research";
 import BaseLayout from "../components/BaseLayout.astro";
@@ -35,12 +36,10 @@ const groups = await getResearchGroups(5);
                   <h3 class="font-serif text-2xl font-semibold text-slate-900">{t(area.label, areasZh[area.slug])}</h3>
                   <a
                     href={link(`/publications/#${area.slug}`)}
-                    class="group inline-flex shrink-0 items-center gap-1 text-sm font-medium text-primary-700 transition-colors hover:text-accent-600"
+                    class="group inline-flex shrink-0 items-center gap-2 text-sm font-medium text-primary-700 transition-colors hover:text-accent-600"
                   >
                     {zh ? `查看全部 ${area.total} 篇` : `View all ${area.total} papers`}
-                    <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">
-                      &rarr;
-                    </span>
+                    <NavArrow />
                   </a>
                 </div>
                 <p class="mt-2 max-w-3xl text-slate-600">{t(area.blurb, blurbsZh[area.slug] ?? area.blurb)}</p>

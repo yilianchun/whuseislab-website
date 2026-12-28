@@ -1,0 +1,20 @@
+---
+interface Props {
+  direction?: "left" | "right";
+}
+
+const { direction = "right" } = Astro.props;
+---
+
+<svg
+  class:list={[
+    "shrink-0 motion-safe:transition-transform motion-safe:duration-[165ms] motion-safe:ease-out",
+    direction === "left"
+      ? "rotate-180 motion-safe:group-hover:-translate-x-[3px]"
+      : "motion-safe:group-hover:translate-x-[3px]",
+  ]}
+  width="21" height="21" viewBox="0 0 22 22" fill="none" aria-hidden="true"
+>
+  <circle cx="11" cy="11" r="11" fill="currentColor" fill-opacity=".09" />
+  <path d="M6.5 11h9m-3.8-3.8 3.8 3.8-3.8 3.8" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

@@ -1,4 +1,5 @@
 ---
+import NavArrow from "./NavArrow.astro";
 import { locale } from "../i18n";
 import { Image, getImage } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
@@ -87,8 +88,8 @@ const full = await Promise.all(
           </div>
           <p class="text-xs text-slate-600">{fmtDate(item.data.date)}{item.data.location && ` · ${item.data.location}`}</p>
           {item.data.url && (
-            <a href={item.data.url} target="_blank" rel="noopener noreferrer" class="inline-flex text-sm font-medium text-primary-700 hover:text-accent-600">
-              {t("Read the report", "阅读报道")} <span class="ml-1" aria-hidden="true">&rarr;</span>
+            <a href={item.data.url} target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 text-sm font-medium text-primary-700 hover:text-accent-600">
+              {t("Read the report", "阅读报道")} <NavArrow />
             </a>
           )}
         </figcaption>
