@@ -26,7 +26,7 @@ Li Lab of Seismology 网站集中展示课题组成员、研究方向、论文�
 
 ## 内容与维护
 
-组会安排、汇报材料和记录请前往 [Wolai 信息中枢](https://www.wolai.com/h46ThJwzDNpxTSH1EuEMRC) 查看。该信息中枢由[邝晔旸](/people/yeyang-kuang/)师兄创建，后续由[翟英杰](/people/yingjie-zhai/)和[陈柏儒](/people/boru-chen/)师兄维护。网站中的学习资料等内容由老师和同学们提供。新网站由[郑淳元](/people/chunyuan-zheng/)建设并维护。如有使用上的问题或建议，欢迎随时提出。
+组会安排、汇报材料和记录请前往 [Wolai 信息中枢](https://www.wolai.com/h46ThJwzDNpxTSH1EuEMRC) 查看。该信息中枢由[邝晔旸](/people/yeyang-kuang/)创建，后续由[翟英杰](/people/yingjie-zhai/)和[陈柏儒](/people/boru-chen/)维护。网站中的学习资料等内容由老师和同学们提供。本站由[郑淳元](/people/chunyuan-zheng/)搭建，[郑淳元](/people/chunyuan-zheng/)、[胡扬](/people/yang-hu/)等组员共同维护。如有使用上的问题或建议，欢迎随时提出。
 
 ## 参与网站建设
 
