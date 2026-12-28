@@ -24,7 +24,7 @@ The site opens in English. Select **中文** or **EN** in the header to view the
 
 ## Lab meetings and credits
 
-Visit the [Wolai hub](https://www.wolai.com/h46ThJwzDNpxTSH1EuEMRC) for meeting schedules, presentations and minutes. [Yeyang Kuang](/people/yeyang-kuang/) created the hub and [Yingjie Zhai](/people/yingjie-zhai/) and [Boru Chen](/people/boru-chen/) maintained it. Lab members contributed the learning materials. [Chunyuan Zheng](/people/chunyuan-zheng/) built and maintains this site.
+Visit the [Wolai hub](https://www.wolai.com/h46ThJwzDNpxTSH1EuEMRC) for meeting schedules, presentations and minutes. [Yeyang Kuang](/people/yeyang-kuang/) created the hub and [Yingjie Zhai](/people/yingjie-zhai/) and [Boru Chen](/people/boru-chen/) maintained it. Lab members contributed the learning materials. [Chunyuan Zheng](/people/chunyuan-zheng/) built this site and maintains it with [Yang Hu](/people/yang-hu/) and other lab members.
 
 ## Contribute
 
