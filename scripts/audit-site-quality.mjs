@@ -58,6 +58,15 @@ for (const [route, { file, $ }] of docs) {
   check($("main").length === 1, "main landmark count");
   check($("h1").length === 1, "h1 count");
   check(Boolean($("title").text().trim()), "missing title");
+  check($("header .brand-logo").text().trim() === "Li Lab", "incorrect lab wordmark");
+  check($('meta[property="og:site_name"]').attr("content") === "Li Lab of Seismology", "incorrect site name");
+  check($("footer p").first().text().trim() === "Li Lab of Seismology", "incorrect footer name");
+  if (path === "/") {
+    check($("h1").text().trim() === "Li Lab of Seismology", "incorrect homepage name");
+    check($("title").text() === "Li Lab of Seismology", "incorrect homepage title");
+  } else {
+    check($("title").text().endsWith(" · Li Lab"), "incorrect page title suffix");
+  }
   check(Boolean($('meta[name="description"]').attr("content")), "missing description");
   check(route === "/404.html" || $('link[rel="canonical"]').attr("href") === base + route, "canonical does not match route");
   const seen = new Set(), duplicates = new Set();

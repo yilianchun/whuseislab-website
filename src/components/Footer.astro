@@ -22,7 +22,7 @@ const linkClass =
     class="container-page grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-3"
   >
     <div>
-      <p class="font-serif text-lg text-slate-900">{site.name}</p>
+      <p lang="en" translate="no" class="font-serif text-lg text-slate-900">{site.name}</p>
       <p class="mt-2 text-sm text-slate-600">
         {t(`${site.institution} · ${site.university}`, `${site.university} · ${site.institution}`)}
       </p>
@@ -74,7 +74,7 @@ const linkClass =
     <div
       class="container-page flex flex-col gap-1 py-4 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between"
     >
-      <p>© {year} {site.name}.</p>
+      <p lang="en" translate="no">© {year} {site.name}.</p>
       <p>{t("Built with Astro & Tailwind CSS.", "使用 Astro 和 Tailwind CSS 构建。")}</p>
     </div>
   </div>

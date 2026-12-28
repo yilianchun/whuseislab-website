@@ -27,9 +27,8 @@ export const areasZh: Record<AreaSlug, string> = {
 };
 
 const chinese = {
+  // The full name and wordmark stay in English in every edition.
   ...english,
-  name: "李江涛地震学课题组",
-  shortName: "李江涛课题组",
   pi: "李江涛",
   institution: "地球与空间科学技术学院",
   university: "武汉大学",

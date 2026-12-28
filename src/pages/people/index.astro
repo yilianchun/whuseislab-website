@@ -5,14 +5,14 @@ import PageHeader from "../../components/PageHeader.astro";
 import PersonGroup from "../../components/PersonGroup.astro";
 import { getGroupedPeople } from "../../lib/content";
 
-const { t, roleLabel } = locale(Astro.url);
+const { site, t, roleLabel } = locale(Astro.url);
 
 const groups = await getGroupedPeople();
 ---
 
 <BaseLayout
   title={t("People", "团队成员")}
-  description={t("Faculty, PhD students, master's students, and alumni of Li Lab of Seismology.", "李江涛地震学课题组的教师、博士生、硕士生和历届成员。")}
+  description={t("Faculty, PhD students, master's students, and alumni of Li Lab of Seismology.", `${site.name} 的教师、博士生、硕士生和历届成员。`)}
 >
   <PageHeader
     eyebrow={t("The team", "课题组")}
