@@ -32,31 +32,37 @@ const filters = [
   description={t("Selected publications by Jiangtao Li and collaborators, with verified bibliographic information and DOI links.", "李江涛及合作者的部分论文、书目信息与 DOI 链接。")}
 >
   <PageHeader
+    class="max-md:pt-8 max-md:pb-5"
     eyebrow={t("Research output", "科研成果")}
     title={t("Publications", "论文发表")}
     lead={t("Selected publications by Jiangtao Li and collaborators.", "这里收录了李江涛及合作者的部分论文。")}
   />
-  <div class="container-page pt-10 pb-12">
-    <div class="mb-8 space-y-3">
-      <button
-        type="button"
-        id="filters-toggle"
-        class="inline-flex items-center gap-2 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 md:hidden"
-        aria-controls="pub-filters"
-        aria-expanded="false"
-      >
-        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h18M6 12h12M10 19h4" />
-        </svg>
-        {t("Filters", "筛选")}
-      </button>
+  <div class="container-page pt-4 pb-12 md:pt-10">
+    <div class="mb-4 flex flex-wrap items-center gap-3 md:mb-8">
+      <div class="flex w-full flex-wrap items-center gap-2 md:contents">
+        <button
+          type="button"
+          id="filters-toggle"
+          class="inline-flex items-center gap-2 rounded-md border border-slate-300 px-2.5 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 md:hidden"
+          aria-controls="pub-filters"
+          aria-expanded="false"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h18M6 12h12M10 19h4" />
+          </svg>
+          {t("Filters", "筛选")}
+        </button>
+        <div id="active-filters" class="contents md:hidden" data-remove={t("Remove filter", "移除筛选条件")}></div>
+        <span id="pub-count" role="status" aria-live="polite" aria-atomic="true"
+          class="ml-auto text-[13px] text-slate-600 md:order-last md:ml-0 md:text-sm"></span>
+      </div>
 
-      <div id="pub-filters" class="hidden space-y-3 md:block">
+      <div id="pub-filters" class="hidden w-full space-y-3 md:block">
         <div class="flex flex-wrap items-center gap-2">
           {
             filters.map((f) => (
               <button class={chip} data-filter={f.key} data-active={f.key === "all" ? "" : undefined} aria-pressed={f.key === "all"}>
-                {f.label} <span data-count />
+                <span>{f.label}</span> <span data-count />
               </button>
             ))
           }
@@ -73,7 +79,7 @@ const filters = [
               </button>
               {areas.filter(({ slug }) => areaCounts[slug]).map(({ slug }) => (
                 <button class={chip} data-area={slug} aria-pressed="false">
-                  {t(AREA_LABELS[slug], areasZh[slug])}{" "}
+                  <span>{t(AREA_LABELS[slug], areasZh[slug])}</span>{" "}
                   <span class="opacity-70" data-area-count>({areaCounts[slug]})</span>
                 </button>
               ))}
@@ -82,22 +88,19 @@ const filters = [
         })}
       </div>
 
-      <div class="flex flex-wrap items-center gap-3">
-        <input
-          type="search"
-          id="pub-search"
-          aria-label={t("Search publications by title, author, journal, year or DOI", "按题名、作者、期刊、年份或 DOI 搜索论文")}
-          placeholder={t("Title, author, journal, year or DOI…", "题名、作者、期刊、年份或 DOI…")}
-          class="min-w-56 flex-1 rounded-md border border-slate-300 px-3 py-1.5 text-sm focus:border-primary-500 focus:outline-none"
-        />
-        <div class="flex items-center gap-2 text-sm text-slate-600">
-          <span>{t("Sort", "排序")}</span>
-          <button class={chip} data-sort="date" data-active aria-pressed="true">{t("Newest", "最新发表")}</button>
-          {hasCitations && (
-            <button class={chip} data-sort="citations" aria-pressed="false">{t("Most cited", "引用最多")}</button>
-          )}
-        </div>
-        <span id="pub-count" role="status" aria-live="polite" aria-atomic="true" class="text-sm text-slate-600"></span>
+      <input
+        type="search"
+        id="pub-search"
+        aria-label={t("Search publications by title, author, journal, year or DOI", "按题名、作者、期刊、年份或 DOI 搜索论文")}
+        placeholder={t("Title, author, journal, year or DOI…", "题名、作者、期刊、年份或 DOI…")}
+        class="min-w-full flex-1 rounded-md border border-slate-300 px-3 py-1.5 text-base md:min-w-56 md:text-sm focus:border-primary-500 focus:outline-none"
+      />
+      <div class="flex items-center gap-2 text-sm text-slate-600">
+        <span>{t("Sort", "排序")}</span>
+        <button class={chip} data-sort="date" data-active aria-pressed="true">{t("Newest", "最新发表")}</button>
+        {hasCitations && (
+          <button class={chip} data-sort="citations" aria-pressed="false">{t("Most cited", "引用最多")}</button>
+        )}
       </div>
     </div>
 
@@ -131,6 +134,7 @@ const filters = [
       filtersPanel?.classList.toggle("hidden");
     });
 
+    const activeFilters = document.getElementById("active-filters")!;
     const filterBtns = [...document.querySelectorAll<HTMLElement>("[data-filter]")];
     const dimensions = [...document.querySelectorAll("[data-dimension]")].map((row) => ({
       buttons: [...row.querySelectorAll<HTMLElement>("[data-area]")],
@@ -138,6 +142,25 @@ const filters = [
     }));
     const tags = items.map((li) => (li.dataset.areas ?? "").split(" "));
     const sortBtns = [...document.querySelectorAll<HTMLElement>("[data-sort]")];
+
+    function showActiveFilters() {
+      activeFilters.replaceChildren();
+      for (const buttons of [filterBtns, ...dimensions.map((row) => row.buttons)]) {
+        const selected = buttons.find((button) => button.hasAttribute("data-active"));
+        if (!selected || selected === buttons[0]) continue;
+        const label = selected.querySelector("span")!.textContent;
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "inline-flex items-center gap-1.5 rounded-full bg-primary-50 px-3 py-1.5 text-[13px] font-medium text-primary-700 after:text-lg after:leading-5 after:content-['×']";
+        remove.textContent = label;
+        remove.setAttribute("aria-label", `${activeFilters.dataset.remove} ${label}`);
+        remove.addEventListener("click", () => {
+          buttons[0].click();
+          filtersToggle?.focus({ preventScroll: true });
+        });
+        activeFilters.append(remove);
+      }
+    }
 
     // role filter key -> the li dataset flag it tests ("all" tests nothing)
     const FLAG: Record<string, string> = {
@@ -217,6 +240,11 @@ const filters = [
       b.addEventListener("click", () => {
         filter = b.dataset.filter ?? "all";
         setActive(filterBtns, b);
+        const url = new URL(location.href);
+        if (filter === "all") url.searchParams.delete("filter");
+        else url.searchParams.set("filter", filter);
+        history.replaceState(history.state, "", url);
+        showActiveFilters();
         applyFilter();
       });
     for (const row of dimensions) {
@@ -224,6 +252,7 @@ const filters = [
         b.addEventListener("click", () => {
           row.selected = b.dataset.area!;
           setActive(row.buttons, b);
+          showActiveFilters();
           const url = new URL(location.href);
           url.hash = dimensions.map((dim) => dim.selected).filter((slug) => slug !== "all").join("+");
           history.replaceState(history.state, "", url);
@@ -248,10 +277,7 @@ const filters = [
         row.selected = active.dataset.area!;
         setActive(row.buttons, active);
       }
-      if (dimensions.some((row) => row.selected !== "all")) {
-        filtersPanel?.classList.remove("hidden"); // reveal on mobile so the active chip shows
-        filtersToggle?.setAttribute("aria-expanded", "true");
-      }
+      showActiveFilters();
       applyFilter();
     }
     window.addEventListener("hashchange", readAreaHash);

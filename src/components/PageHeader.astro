@@ -6,13 +6,14 @@ interface Props {
   titleLang?: string;
   leadLang?: string;
   compact?: boolean;
+  class?: string;
   anchorId?: string;
 }
 const { eyebrow, title, lead, titleLang, leadLang, compact = false, anchorId } = Astro.props;
 ---
 
 <header class="bg-gradient-to-b from-primary-50 to-white">
-  <div class:list={["container-page", compact ? "pt-5 pb-3.5 sm:pt-7" : "py-12 sm:py-16"]}>
+  <div class:list={["container-page", compact ? "pt-5 pb-3.5 sm:pt-7" : "py-12 sm:py-16", Astro.props.class]}>
     <slot name="before-eyebrow" />
     {
       eyebrow && (
